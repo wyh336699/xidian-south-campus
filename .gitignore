@@ -1,0 +1,9 @@
+qa/
+*.zip
+*.sog
+*.mp4
+reality-lite.html
+tools/esbuild.exe
+node_modules/
+__pycache__/
+research/plan.png

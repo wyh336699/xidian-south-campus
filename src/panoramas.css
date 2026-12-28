@@ -1,0 +1,14 @@
+.vr-venues{display:flex;flex-direction:column;gap:12px}
+.vr-venues section{border:1px solid #d9e1db;border-radius:14px;background:#fffefa;padding:15px 17px}
+.vr-title{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:16px;line-height:1.5;color:#17343d}
+.vr-venues p,.vr-info{font-size:13px;line-height:1.72;margin:5px 0 13px;color:#53666b}
+.vr-venues a{color:#1e5558;text-decoration:none;white-space:nowrap}
+.vr-venues .go-here{font-size:13px;color:#146663;font-weight:600}
+.vr-venues .go-here:hover{text-decoration:underline}
+.vr-venues .scenes{display:flex;flex-wrap:wrap;gap:7px}
+.vr-venues .scenes a{padding:8px 11px;background:#e0eeea;border-radius:8px;font-size:13px;font-weight:530}
+.vr-venues .scenes a:first-child{background:#193943;color:white}
+.vr-venues .scenes a:after{content:' ↗';opacity:.73}
+.vr-venues .scenes a:hover{color:white;background:#29776e}
+.vr-info{margin:14px 0 1px}.vr-info a{color:#1c6e70;text-underline-offset:3px}
+@media (max-width:500px){.vr-venues section{padding:13px}.vr-venues .scenes a{font-size:12px;padding:8px}.vr-venues p,.vr-info{font-size:12px}}

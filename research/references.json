@@ -1,0 +1,392 @@
+[
+  {
+    "group": "广场与钟楼",
+    "file": "research/square.png",
+    "name": "礼仪广场与南侧教学楼群",
+    "spot": 0,
+    "source": "https://www.sohu.com/a/833842384_100189681",
+    "url": "https://www.sohu.com/a/833842384_100189681",
+    "size": "1080 × 606",
+    "note": "扇形台阶、两翼建筑和塔楼的相对位置。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/pic7_3.jpg",
+    "name": "鸟瞰校园",
+    "spot": 0,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x14.jpg",
+    "size": "600 × 400",
+    "note": "从高处向北看，核对草坪分块、旗台与看台。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/ref16.jpg",
+    "name": "观光塔与礼仪广场",
+    "spot": 1,
+    "source": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "url": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "size": "1080 × 720",
+    "note": "2024 年学校录取通知书专题，核对钟面、格栅和阶梯。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/pic6_1.jpg",
+    "name": "钟楼",
+    "spot": 1,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/6.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x22.jpg",
+    "size": "600 × 363",
+    "note": "层叠塔冠、深色立面和悬挑的钟面。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/pic5_8.jpg",
+    "name": "钟楼广场",
+    "spot": 0,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x40.jpg",
+    "size": "268 × 178",
+    "note": "以地面视角检查塔楼偏移和两翼间距。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/ref20.jpg",
+    "name": "广场留影与西电标志",
+    "spot": 0,
+    "source": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "url": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "size": "1080 × 748",
+    "note": "图中打卡装置为布景参考，模型中的摆放位置为创作选择。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/pic7_8.jpg",
+    "name": "小花园",
+    "spot": 1,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x19.jpg",
+    "size": "4176 × 2724",
+    "note": "校园座椅、绿地以及从侧面看到的塔身。"
+  },
+  {
+    "group": "广场与钟楼",
+    "file": "research/pic6_2.jpg",
+    "name": "广场夜色",
+    "spot": 0,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/6.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x23.jpg",
+    "size": "1536 × 1024",
+    "note": "夜间广场的路灯分布与铺地明暗。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/ref14.jpg",
+    "name": "南校区图书馆正面",
+    "spot": 2,
+    "source": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "url": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "size": "1080 × 720",
+    "note": "圆弧玻璃中庭、外斜撑、窗带和馆名。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/pic4_3.jpg",
+    "name": "图书馆",
+    "spot": 2,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x45.jpg",
+    "size": "268 × 178",
+    "note": "台阶、雨棚和浅色石材两翼。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/ref17.jpg",
+    "name": "远望谷体育馆",
+    "spot": 3,
+    "source": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "url": "https://m.thepaper.cn/newsDetail_forward_27915775",
+    "size": "1080 × 720",
+    "note": "外扩金色曲面、斜向板缝、入口及中英文馆名。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/pic7_7.jpg",
+    "name": "南校区东门",
+    "spot": 4,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x18.jpg",
+    "size": "4500 × 1908",
+    "note": "东门内侧对景，两翼的幕墙与水平遮阳。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/pic5_9.jpg",
+    "name": "行政楼",
+    "spot": 28,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x41.jpg",
+    "size": "268 × 178",
+    "note": "行政楼主楼的玻璃立面与裙楼比例。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/pic7_6.jpg",
+    "name": "行政楼",
+    "spot": 28,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x17.jpg",
+    "size": "3968 × 2232",
+    "note": "行政楼遮阳百叶与底部空间。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/pic4_0.jpg",
+    "name": "行政辅楼",
+    "spot": 28,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x42.jpg",
+    "size": "268 × 178",
+    "note": "行政辅楼的竖向立柱与浅色墙面。"
+  },
+  {
+    "group": "校园地标",
+    "file": "research/pic4_4.jpg",
+    "name": "大学生活动中心",
+    "spot": 16,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x46.jpg",
+    "size": "268 × 178",
+    "note": "红色实体立面与白色框架。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic7_5.jpg",
+    "name": "巨构教学楼",
+    "spot": 5,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x16.jpg",
+    "size": "600 × 373",
+    "note": "主轴步道、树列、校车及教学楼一角。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic6_0.jpg",
+    "name": "巨构一隅",
+    "spot": 5,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/6.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x21.jpg",
+    "size": "3776 × 2520",
+    "note": "教学楼窗洞、分格和楼间小径。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic5_2.jpg",
+    "name": "A教学楼",
+    "spot": 21,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x33.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic5_3.jpg",
+    "name": "B教学楼",
+    "spot": 22,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x34.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic5_4.jpg",
+    "name": "C教学楼",
+    "spot": 23,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x35.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic5_5.jpg",
+    "name": "D教学楼",
+    "spot": 27,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x36.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic5_6.jpg",
+    "name": "E教学楼",
+    "spot": 24,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x37.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic5_7.jpg",
+    "name": "F教学楼",
+    "spot": 25,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/5.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x38.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic1_5.jpg",
+    "name": "G教学楼",
+    "spot": 26,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/1.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x39.jpg",
+    "size": "268 × 178",
+    "note": "核对教学楼外部体量、窗带和墙体颜色。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic4_1.jpg",
+    "name": "信远楼",
+    "spot": 11,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x43.jpg",
+    "size": "268 × 178",
+    "note": "核对教学区北侧建筑的层数、立面与入口。"
+  },
+  {
+    "group": "教学与实验",
+    "file": "research/pic4_2.jpg",
+    "name": "工程训练中心",
+    "spot": 18,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x44.jpg",
+    "size": "268 × 178",
+    "note": "核对教学区北侧建筑的层数、立面与入口。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic4_5.jpg",
+    "name": "竹园餐厅",
+    "spot": 7,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x47.jpg",
+    "size": "268 × 178",
+    "note": "餐厅及宿舍区的材质、阳台和立面节奏。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic4_6.jpg",
+    "name": "竹园宿舍",
+    "spot": 7,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x48.jpg",
+    "size": "253 × 172",
+    "note": "餐厅及宿舍区的材质、阳台和立面节奏。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic4_7.jpg",
+    "name": "海棠餐厅",
+    "spot": 6,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x49.jpg",
+    "size": "268 × 178",
+    "note": "餐厅及宿舍区的材质、阳台和立面节奏。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic4_8.jpg",
+    "name": "海棠宿舍",
+    "spot": 6,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x50.jpg",
+    "size": "268 × 178",
+    "note": "餐厅及宿舍区的材质、阳台和立面节奏。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic4_9.jpg",
+    "name": "丁香餐厅",
+    "spot": 8,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/4.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x51.jpg",
+    "size": "268 × 178",
+    "note": "餐厅及宿舍区的材质、阳台和立面节奏。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic3_0.jpg",
+    "name": "丁香宿舍",
+    "spot": 8,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/3.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x52.jpg",
+    "size": "268 × 178",
+    "note": "餐厅及宿舍区的材质、阳台和立面节奏。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic7_4.jpg",
+    "name": "终南山下",
+    "spot": 19,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x15.jpg",
+    "size": "4239 × 2762",
+    "note": "操场、宿舍区和远山的层次关系。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic7_9.jpg",
+    "name": "南校区游泳池",
+    "spot": 9,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x20.jpg",
+    "size": "600 × 378",
+    "note": "室外泳池、运动场地和照明杆。"
+  },
+  {
+    "group": "生活与运动",
+    "file": "research/pic7_0.jpg",
+    "name": "林木葱郁",
+    "spot": 19,
+    "source": "https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm",
+    "url": "https://www.xidian.edu.cn/images/13/08/08/1rhrgmdqj3/x11.gif",
+    "size": "240 × 180",
+    "note": "林下光线和铺装小路。"
+  },
+  {
+    "group": "地图与布局",
+    "file": "research/south.jpg",
+    "name": "新校区平面图 · 2013",
+    "spot": 0,
+    "source": "https://map.xidian.cc/htmls/south.html",
+    "url": "https://map.xidian.cc/htmls/south.html",
+    "size": "1024 × 1440",
+    "note": "历史分区参考。右下方的规划体育场与现状不一致。"
+  },
+  {
+    "group": "地图与布局",
+    "file": "research/south3d.jpg",
+    "name": "早期南校区三维示意",
+    "spot": 0,
+    "source": "https://map.xidian.cc/htmls/south_3d.html",
+    "url": "https://map.xidian.cc/htmls/south_3d.html",
+    "size": "1024 × 692",
+    "note": "校内主轴与历史体量参考，未以旧规划替代当前地标。"
+  },
+  {
+    "group": "地图与布局",
+    "file": "research/plan.png",
+    "name": "路网与建筑轮廓",
+    "spot": 0,
+    "source": "https://www.openstreetmap.org/way/287806713",
+    "url": "https://www.openstreetmap.org/way/287806713",
+    "size": "1600 × 1600",
+    "note": "由本项目从 OpenStreetMap 数据生成，数字为建筑索引。© OpenStreetMap contributors，ODbL 1.0。"
+  }
+]

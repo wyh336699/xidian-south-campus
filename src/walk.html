@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>西电漫游 · 西安电子科技大学南校区</title>
+<meta name="theme-color" content="#122431">
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="tower" viewBox="0 0 40 46" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 41h34M11 41V11h15v30m-12-30V6h10v5M19 6V1M7 34H3v7m27-7h7v7M16 41V26m5 15V26M11 17h6" stroke-width="2"/>
+<rect x="17.5" y="14" width="13.5" height="12.5" fill="currentColor" stroke-width="1.5"/><circle cx="24" cy="20" r="4.5" fill="#1a313a" stroke="none"/><path stroke-width="1.6" d="M24 17.4V20l2 1"/>
+</symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="set" viewBox="0 0 24 24"><path d="M2 18h20M5 21h14M4 14h-2m18 0h2M6 14a6 6 0 0 1 12 0M12 2v3m-8 1 2 2m12 0 2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2.4-2.5 2.2-2.5 4.4M12 17h.03" stroke-width="2"/></symbol>
+<symbol id="air" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="flight" viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8ZM21 3 11 13"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.7"/><path d="m7 22 5-7 5 7m-5-7 1-7-5 2-2 4m7-6 4 4 3 1"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="panorama" viewBox="0 0 24 24"><path d="M3 5q9 4 18 0v14q-9-4-18 0Z"/><path d="m3 16 6-5 4 3 2-1 6 4"/><circle cx="16.7" cy="10" r="1.1"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="西安电子科技大学南校区第一人称漫游"></canvas>
+<div id="loader">
+ <svg><use href="#tower"/></svg>
+ <h1>西电南校区</h1><div id="phase">正在搭建校园</div><div id="track"><i></i></div>
+</div>
+<div id="hud">
+ <div class="identity glass">
+  <svg class="mark"><use href="#tower"/></svg>
+  <div><strong>西电南校区</strong><div class="loc"><svg><use href="#pin"/></svg><span id="near">礼仪广场</span></div></div>
+ </div>
+ <nav>
+  <button class="glass" id="day" title="切换时段 · T" aria-label="切换时段"><svg class="gold"><use href="#sun"/></svg><span>晴昼</span></button>
+  <button class="glass" id="openMap" title="打开校园地图 · M"><svg><use href="#map"/></svg><span>校园地图</span><kbd>M</kbd></button>
+  <div class="glass icons">
+   <button id="snap" title="保存画面 · P" aria-label="保存画面"><svg><use href="#camera"/></svg></button>
+   <button id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+   <button id="helpButton" title="操作与资料" aria-label="操作与资料"><svg><use href="#help"/></svg></button>
+  </div>
+ </nav>
+ <div id="reticle"></div>
+ <div id="navigator" class="glass" hidden><svg id="bearing"><use href="#flight"/></svg><b id="destination"></b><span id="distance"></span><button aria-label="结束路线" id="stopRoute"><svg><use href="#close"/></svg></button></div>
+ <button id="miniMap" aria-label="打开附近地图" title="查看校园地图 · M">
+  <canvas id="mini" width="360" height="360"></canvas>
+  <span class="north">N</span><span class="expand"><svg><use href="#map"/></svg></span>
+ </button>
+ <a class="credit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+ <div class="glass instructions" id="guide">
+  <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><i></i>
+  <span><svg><use href="#mouse"/></svg><b id="look">移动环视 · 单击锁定</b></span><i></i>
+  <span><kbd>Shift</kbd> 加速</span><i></i><span id="jumpTip"><kbd>空格</kbd> 跳跃</span>
+ </div>
+ <div id="modes" class="glass">
+  <button id="fly" title="步行或飞行 · F"><svg><use href="#flight"/></svg><span>自由飞行</span></button>
+  <button id="openVR" title="校方收录的 360° 全景 · G"><svg><use href="#panorama"/></svg><span>校方全景</span></button>
+  <button id="real" title="打开当前区域实景航拍"><svg><use href="#air"/></svg><span>实景航拍</span></button>
+ </div>
+ <div id="mobile">
+  <div id="pad"><i></i></div>
+  <button class="glass" id="jumpButton">跳跃</button><button class="glass" id="downButton" hidden>下降</button>
+ </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="atlas" aria-label="校园地图">
+ <header><div><h2>校园地图</h2><p>点击地图上的地标或列表中的地点前往。</p></div><div class="choose"><button id="warp" class="current">直接前往</button><button id="onfoot">步行引导</button></div><button class="close" aria-label="关闭地图"><svg><use href="#close"/></svg></button></header>
+ <div id="mapLayout">
+  <div class="mapPanel"><div id="markers"><canvas id="campus" width="1445" height="1165"></canvas><span class="north">N</span></div>
+   <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · 地图为场景示意</a>
+   <button id="extent">查看全校</button>
+  </div>
+  <div id="directory"><input type="search" id="find" placeholder="搜索地点" aria-label="搜索地点"><span id="empty" hidden>没有找到这个地点</span></div>
+ </div>
+</dialog>
+<dialog id="helpPanel" aria-label="漫游指南">
+ <header><h2>漫游指南</h2><button class="close" aria-label="关闭帮助"><svg><use href="#close"/></svg></button></header>
+ <div class="helpContent">
+  <p>移动鼠标即可环视，无需按住鼠标。单击场景可锁定鼠标并连续转身。按 Esc 暂停跟随，单击画面恢复。触屏上用左侧摇杆移动，在右侧滑动转向。</p>
+  <div class="shortcuts">
+   <span><kbd>W A S D</kbd> 移动</span><span><kbd>方向键</kbd> 环视</span>
+   <span><kbd>Shift</kbd> 加速</span><span><kbd>空格</kbd> 跳跃</span>
+   <span><kbd>F</kbd> 飞行或步行</span><span><kbd>Q / E</kbd> 下降或上升</span>
+   <span><kbd>M</kbd> 校园地图</span><span><kbd>R</kbd> 回到礼仪广场</span>
+   <span><kbd>T</kbd> 切换时段</span><span><kbd>H</kbd> 隐藏或显示界面</span>
+   <span><kbd>P</kbd> 保存画面</span><span><kbd>1–9</kbd> 快速前往</span>
+   <span><kbd>V</kbd> 实景航拍</span><span><kbd>滚轮</kbd> 缩放</span>
+   <span><kbd>G</kbd> 校方全景</span><span><kbd>Esc</kbd> 释放鼠标</span>
+  </div>
+  <p>可在校园地图中改选「步行引导」并点击地标。沿绿色箭头行走，点击上方目的地旁的 × 结束引导。</p><h3>关于场景</h3>
+  <p><a id="materials" href="建模资料.html" target="_blank" rel="noopener">查看建模资料与来源 ↗</a></p>
+  <p>依据<a href="https://gis.xidian.edu.cn/" target="_blank" rel="noopener">学校地图</a>、<a href="https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm" target="_blank" rel="noopener">校园照片</a>和 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 路网进行的室外近似建模。楼高、景观和部分建筑经过简化，仅供漫游体验。</p>
+  <p>实景航拍使用 <a href="https://github.com/yuhaowang774/xdu-south-campus-3dgs" target="_blank" rel="noopener">yuhaowang774 的西安电子科技大学南校区 3DGS 模型</a>，遵循 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>，仅限非商业用途。实景文件单独加载，需要较多显存。</p>
+ </div>
+</dialog>
+<dialog id="vrPanel" aria-label="校方全景">
+ <header><div><h2>校方全景</h2><p>长安校区 · 360° 实景</p></div><button class="close" aria-label="关闭全景列表"><svg><use href="#close"/></svg></button></header>
+ <div class="vrContent"><!--PANOS--></div>
+</dialog>
+<div id="reality" hidden><div id="airLoading"><span>正在打开实景航拍…</span><button id="abort">返回漫游</button></div></div>
+<script>/*APP*/</script>
+</body></html>

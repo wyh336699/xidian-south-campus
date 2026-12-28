@@ -1,0 +1,81 @@
+const {start}=require('./test.cjs')
+const fs=require('fs'),assert=require('node:assert/strict')
+;(async()=>{
+ const {p,browser,errors}=await start(process.env.TARGET_WALK||'index.html',1366,768)
+ const state=()=>p.evaluate(()=>({mode:document.querySelector('#world').dataset.look,yaw:walk.player.yaw,pitch:walk.player.pitch}))
+ const waitMode=mode=>p.waitForFunction(m=>document.querySelector('#world').dataset.look===m,mode,{timeout:4000})
+ const move=(x,y)=>p.mouse.move(x,y,{steps:5})
+ const begin=async()=>{await p.waitForSelector('#world[data-look=hover]');await p.waitForTimeout(600)}
+ const report={}
+ try{
+  await begin()
+  await p.mouse.move(610,385)
+  const first=await state()
+  await move(735,345)
+  const free=await state()
+  assert(Math.abs(first.yaw-free.yaw-125*.00235)<.0001,'unpressed mouse yaw should follow movement exactly once')
+  assert(Math.abs(free.pitch-first.pitch-40*.00235)<.0001,'unpressed mouse pitch should follow movement exactly once')
+  report.freeLook=[first.yaw-free.yaw,free.pitch-first.pitch]
+  await p.mouse.down()
+  await waitMode('locked')
+  await p.mouse.up()
+  const locked=await state()
+  await move(824,400)
+  const turned=await state()
+  assert(Math.abs(locked.yaw-turned.yaw)>.1&&turned.pitch<locked.pitch)
+  report.nativeLock=[locked.yaw-turned.yaw,turned.pitch-locked.pitch]
+  await p.keyboard.press('Escape')
+  await waitMode('off')
+  await move(620,375)
+  assert.equal((await state()).yaw,turned.yaw)
+  await p.mouse.click(620,375);await waitMode('locked')
+  await p.keyboard.press('m')
+  await p.waitForSelector('#atlas[open]');await waitMode('off')
+  const frozen=await state()
+  await move(800,390)
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('#atlas[open]',{state:'hidden'})
+  await move(859,440)
+  assert.deepEqual(await state(),frozen)
+  report.pauseAndMap=true
+  // Simulate both kinds of embedded browser: API not exposed and permission denied.
+  for(const mode of ['absent','denied']){
+   await p.evaluate(flag=>{
+    const canvas=document.querySelector('#world')
+    Object.defineProperty(canvas,'requestPointerLock',{configurable:true,value:flag==='absent'?undefined:()=>Promise.reject(new DOMException('blocked','NotAllowedError'))})
+   },mode)
+   await p.mouse.click(736,332);await waitMode('fallback')
+   const p0=await state()
+   await move(793,370)
+   const p1=await state()
+   assert(p1.yaw<p0.yaw-.08&&p1.pitch<p0.pitch-.05,'movement after rejection')
+   await move(1364,395)
+   const startEdge=await state()
+   await p.waitForTimeout(370)
+   const endEdge=await state()
+   assert(endEdge.yaw<startEdge.yaw-.09,'continuous edge turn')
+   await p.keyboard.press('Escape');await waitMode('off')
+   const off=await state()
+   await move(722,428)
+   await p.waitForTimeout(180)
+   assert.deepEqual(await state(),off)
+   report[mode]={yaw:p0.yaw-p1.yaw,edgeTurn:startEdge.yaw-endEdge.yaw}
+  }
+  await p.mouse.click(780,400);await waitMode('fallback')
+  await p.evaluate(()=>window.dispatchEvent(new Event('blur')))
+  const blurred=await state()
+  assert.equal(blurred.mode,'off')
+  await move(643,427);assert.deepEqual(await state(),blurred)
+  report.blur=true
+  await p.evaluate(()=>{delete document.querySelector('#world').requestPointerLock})
+  await p.mouse.click(632,348)
+  await waitMode('locked')
+  await p.evaluate(()=>document.exitPointerLock());await waitMode('off')
+  const final=await state();await move(433,351)
+  assert.deepEqual(await state(),final)
+  report.browserUnlock=true
+  report.errors=errors;assert.equal(errors.length,0)
+  console.log('Mouse tests OK',report)
+  fs.writeFileSync('qa/mouse.json',JSON.stringify(report,null,2))
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)})
