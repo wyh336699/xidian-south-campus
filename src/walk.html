@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>西电漫游 · 南校区秋日写实版</title>
+<title>西电南校区 · 遇见校猫和湖鹅</title>
 <meta name="theme-color" content="#122431">
 <style>/*CSS*/</style>
 </head>
@@ -31,6 +31,14 @@
 <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="panorama" viewBox="0 0 24 24"><path d="M3 5q9 4 18 0v14q-9-4-18 0Z"/><path d="m3 16 6-5 4 3 2-1 6 4"/><circle cx="16.7" cy="10" r="1.1"/></symbol>
 <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="paw" viewBox="0 0 24 24">
+ <g fill="currentColor" stroke="none"><ellipse cx="4.2" cy="10.3" rx="2.24" ry="3.2" transform="rotate(-24 4.2 10.3)"/>
+ <ellipse cx="9.1" cy="5.62" rx="2.32" ry="3.46" transform="rotate(-9 9.1 5.62)"/>
+ <ellipse cx="15.25" cy="5.62" rx="2.32" ry="3.46" transform="rotate(10 15.25 5.62)"/>
+ <ellipse cx="20.08" cy="10.3" rx="2.18" ry="3.2" transform="rotate(24 20.08 10.3)"/>
+ <path d="M12 10.7c-2.8 0-7.3 5.5-7.3 8.2 0 2.9 2.8 3.5 5.1 2.5a6 6 0 0 1 4.4 0c2.3 1 5.1.4 5.1-2.5 0-2.7-4.5-8.2-7.3-8.2Z"/></g>
+</symbol>
+<symbol id="story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3" stroke-width="2.25"/></symbol>
 </defs></svg>
 <canvas id="world" aria-label="西安电子科技大学南校区第一人称漫游"></canvas>
 <div id="loader">
@@ -54,6 +62,23 @@
   </div>
  </nav>
  <div id="reticle"></div>
+ <button id="wildButton" aria-haspopup="dialog" aria-controls="animalGuide" class="glass" title="校园小动物 · C">
+  <svg class="gold"><use href="#paw"/></svg>小动物<kbd>C</kbd>
+ </button>
+ <button id="animalNearby" class="glass" hidden title="近距离观察 · B"><svg class="gold"><use href="#paw"/></svg><span></span><kbd>B</kbd></button>
+ <section id="animalBar" class="glass" hidden aria-label="近距离观察">
+  <button id="animalPrev" aria-label="上一只" title="上一只 · ["><svg><use href="#chev"/></svg></button>
+  <div class="animalId" aria-live="polite">
+   <div><strong id="animalName"></strong><span id="animalMark"></span></div>
+   <span id="animalPlace"></span>
+  </div>
+  <button id="animalNext" aria-label="下一只" title="下一只 · ]"><svg><use href="#chev"/></svg></button>
+  <button id="animalInfo" aria-label="查看小档案" aria-controls="animalNotePanel" aria-expanded="false" title="查看小档案"><svg><use href="#story"/></svg></button>
+  <button id="animalZoom" aria-pressed="false" title="近看或拉远 · B">近看</button>
+  <button id="animalAction">打招呼</button>
+  <button id="animalBack" title="回到步行视角 · WASD">回到步行</button>
+ </section>
+ <aside class="glass" id="animalNotePanel" hidden><p id="animalNote"></p><small id="animalSource"></small></aside>
  <section class="glass" id="tour" hidden aria-label="新建地标导览">
   <button id="tourPrev" aria-label="上一站">‹</button>
   <div><p id="tourMeta"></p><strong id="tourStop"></strong><a id="tourSource" target="_blank" rel="noopener noreferrer">校方资料 ↗</a></div>
@@ -109,6 +134,18 @@
  <a id="birdOSM" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · 漫游示意图</a>
 </section>
 <div id="toast" role="status" aria-live="polite"></div>
+<dialog id="animalGuide" aria-label="校园小动物">
+ <header><div><h2>校园小动物</h2><p>选一位看看。移动鼠标或轻扫屏幕转动视角，滚轮缩放。</p></div>
+  <button class="close" aria-label="关闭小动物列表"><svg><use href="#close"/></svg></button>
+ </header>
+ <div class="fieldGuide">
+  <div id="animalList" class="animalGrid"></div>
+  <h3>校园回忆</h3>
+  <p>这两位只在回忆中出现，取景地由场景设定。</p>
+  <div id="animalMemories" class="animalGrid"></div>
+  <p class="fieldCredit">参考仙电猫猫守护月报、西电校园图文与校友回忆。花色与活动范围为模拟，点 ⓘ 查看记录。</p>
+ </div>
+</dialog>
 <dialog id="atlas" aria-label="校园地图">
  <header><div><h2>校园地图 <small>长安校区 · 2026</small></h2><p>点选地点前往，拖动平移，滚轮或双指缩放。</p></div><div class="choose"><button id="warp" class="current">直接前往</button><button id="onfoot">步行引导</button></div><button class="close" aria-label="关闭地图"><svg><use href="#close"/></svg></button></header>
  <div id="mapLayout">
@@ -153,6 +190,9 @@
    <span><kbd>P</kbd> 保存画面</span><span><kbd>1–9</kbd> 快速前往</span>
    <span><kbd>V</kbd> 实景航拍</span><span><kbd>滚轮</kbd> 缩放</span>
    <span><kbd>G</kbd> 校方全景</span><span><kbd>Esc</kbd> 释放鼠标</span>
+   <span><kbd>C</kbd> 校园小动物</span><span><kbd>X</kbd> 蹲下或起身</span>
+   <span><kbd>B</kbd> 近看或拉远</span><span><kbd>[ ]</kbd> 切换动物</span>
+   <span><kbd>L</kbd> 打招呼或换只鹅</span><span><kbd>W</kbd> 回到步行</span>
   </div>
   <p>按 O 展开可旋转的三维校园总图。右键拖动可环绕和调整俯角，双指可缩放和旋转。选择楼名即可走到楼下，按 Esc 回到原位。</p>
   <p>按 N 快速查看近年新增的 11 处地标，选择「开始」即可逐站浏览。按 B 切换楼下与全貌，用 [ 和 ] 切换站点。地图可通过拖动、滚轮或双指操作，搜索支持楼号和常用简称。</p><p>可在校园地图中改选「步行引导」并点击地标。沿绿色箭头行走，点击上方目的地旁的 × 结束引导。</p><h3>关于场景</h3>

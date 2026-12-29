@@ -7,6 +7,7 @@ export const highAvailable=hdr&&renderer.capabilities.maxTextureSize>=4096
 const prefs=new URLSearchParams(location.search).get('quality')
 export const lightMode=prefs==='lite'||!highAvailable||(prefs!=='high'&&mobile)
 export const frameStats={calls:0,triangles:0,hdr:!lightMode&&hdr}
+export const closeFocus=new T.Vector2()
 const pixels=new T.Vector2(),tanHalf=new T.Vector2()
 const solar=new T.Vector3(),pos=new T.Vector3()
 let source,shade,glow1,glow2,glow3,air,passes
@@ -100,6 +101,38 @@ void main(){
 }
 `
 const grade=`
+uniform vec2 closeFocus;
+// A single non-finite HDR texel at a thin edge must not mark the whole lens
+// aperture. Drop that tap and renormalize using the remaining scene samples.
+bool invalidTap(vec3 c){return any(isnan(c))||any(isinf(c));}
+// A small circular aperture for the close observation camera only. Reject
+// nearer samples on the far side of a silhouette to avoid a blurred fur halo.
+vec3 throughLens(vec3 centre,float depth){
+ if(invalidTap(centre)){
+  centre=textureLod(img,vUv+2.*px,0.).rgb;
+  if(invalidTap(centre))centre=vec3(.08);
+ }
+ if(closeFocus.x<=0.)return centre;
+ float ratio=closeFocus.x/max(depth,.08);
+ float defocus=smoothstep(.24,1.,abs(1.-ratio));
+ float radius=min(11.,closeFocus.y/px.y)*defocus;
+ if(radius<.32)return centre;
+ vec2 v=vec2(.8660254,.5);
+ vec3 sum=centre;
+ float total=1.;
+ for(int i=1;i<=19;i++){
+  v=mat2(-.73736888,.67549029,-.67549029,-.73736888)*v;
+  vec2 offset=v*radius*sqrt(float(i)/19.)*px;
+  vec2 uv=vUv+offset;
+  float t=zAt(uv);
+  float w=1.-smoothstep(.14,.46,closeFocus.x/max(.08,t)-ratio);
+  vec3 sampleLight=textureLod(img,uv,0.).rgb;
+  if(invalidTap(sampleLight))continue;
+  sum+=w*sampleLight;
+  total+=w;
+ }
+ return sum/total;
+}
 float tone(float x) {
  // A soft shoulder preserves bright clouds and the sunlit faces of pale stone.
  x=max(0.,x-.0018);
@@ -125,12 +158,12 @@ float bilateralAO(float z){
 void main(){
  vec3 c=texture2D(img,vUv).rgb;
  float z=zAt(vUv);
- float y=gray(c);
+ c=throughLens(c,z);
  float k=1.;
  if(z<250.)k=bilateralAO(z);
  c*=mix(vec3(.17,.19,.225),vec3(1.),k);
  vec3 bloom=texture2D(lo,vUv).rgb*.39+texture2D(mid,vUv).rgb*.32+texture2D(hi,vUv).rgb*.29;
- c+=bloom*(.072+lit*.18);
+ if(!invalidTap(bloom))c+=bloom*(.072+lit*.18);
  c+=texture2D(lightVeil,vUv).rgb;
  vec2 rel=(vUv-.5);
  c*=1.06*(1.-dot(rel,rel)*.36);
@@ -153,7 +186,7 @@ function setup(){
  shade=target();shade.texture.minFilter=shade.texture.magFilter=T.NearestFilter
  glow1=target();glow2=target();glow3=target();air=target()
  const uni={solar:sampler(solar),sunCol,lightVeil:sampler(air.texture),img:sampler(source.texture),dep:sampler(source.depthTexture),occl:sampler(shade.texture),px:sampler(new T.Vector2()),tanHalf:sampler(tanHalf),nearZ:sampler(camera.near),farZ:sampler(camera.far),lit,
-   lo:sampler(glow1.texture),mid:sampler(glow2.texture),hi:sampler(glow3.texture)}
+   closeFocus:sampler(closeFocus),lo:sampler(glow1.texture),mid:sampler(glow2.texture),hi:sampler(glow3.texture)}
  const quad=new T.BufferGeometry()
  quad.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3))
  function stage(out,shader,feed=null){

@@ -21,14 +21,15 @@ import {wet} from './optics.js'
 import {photograph,frameStats,lightMode,highAvailable} from './photography.js'
 import {mouseLook} from './mouse.js'
 import {createBird} from './bird.js'
+import {createWildlife} from './wildlife.js'
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
 const keys=new Set(),touch={x:0,z:0,y:0}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const coarse=matchMedia('(pointer:coarse)').matches
-const dialogs=[$('#atlas'),$('#helpPanel'),$('#vrPanel')],air=$('#reality'),hud=$('#hud')
+const dialogs=[$('#atlas'),$('#helpPanel'),$('#vrPanel'),$('#animalGuide')],air=$('#reality'),hud=$('#hud')
 const player={x:0,z:0,y:1.68,vx:0,vz:0,vy:0,yaw:0,pitch:0,flying:false,floor:0,airborne:false,bob:0}
 let time=0,tod=0,toastID,quietID,drag=null,joystick=null,frame=null,ready=false,flyLast=[0,0],mouse
-let bird,returnHover=false
+let bird,wildlife,returnHover=false,crouch=false,lower=0
 let targetFov=58,baseFov=58,nearestId=0,hz=0,perfTime=0,frameCount=0
 const safe=(x,z,r=.4)=> (within(x,z)||x>=535&&x<607&&z>38&&z<121)&&!isSolid(x,z,r)&&!inWater(x,z)
 function clearInput(){
@@ -55,6 +56,7 @@ function resize(){
  renderer.setSize(innerWidth,innerHeight,false)
 }
 function look(dx,dy){
+ if(wildlife?.id){wildlife.rotate(dx,dy);return}
  const sens=(coarse?.0042:.00235)*(camera.fov/58)
  player.yaw-=dx*sens;player.pitch=clamp(player.pitch-dy*sens,-1.475,1.475)
 }
@@ -74,6 +76,7 @@ function modeUI(){
  $('#jumpTip').innerHTML=f?'<kbd>Q</kbd><kbd>E</kbd> 升降':'<kbd>空格</kbd> 跳跃'
 }
 function toggleFly(){
+ resumeWalk(false)
  if(step>=0&&overview){toggleOverview();return}
  stopRoute()
  const p=player;p.flying=!p.flying
@@ -95,7 +98,7 @@ function openDialog(d,recent=false){
   if(recent)walkChoice(false)
  }else if(d===dialogs[2]){
   d.classList.toggle('nearMuseum',nearestId===29||nearestId===3)
- }else{
+ }else if(d===dialogs[1]){
   $('#materials').href='建模资料.html?spot='+nearestId+'&view='+places[nearestId][6]
  }
  d.showModal()
@@ -143,6 +146,7 @@ function tour(j){
  document.body.classList.add('touring')
 }
 function choose(i,recent=false){
+ resumeWalk(false)
  if(!onFoot){
   if(recent&&newWalk.includes(i))tour(newWalk.indexOf(i))
   else visit(i)
@@ -158,6 +162,7 @@ function standingSpot(i){
  return i===0&&camera.aspect<1.42?[-7,-136]:clearSpot(places[i][1],places[i][2])
 }
 function visit(i,announce=true,inTour=false){
+ resumeWalk(false)
  if(!inTour)endTour()
  stopRoute()
  if(dialogs[0].open&&returnHover)mouse.resume()
@@ -174,11 +179,34 @@ function visit(i,announce=true,inTour=false){
  if(announce)toast('已到达 · '+name)
  render(0)
 }
+function observe(id){
+ if(!wildlife.view(id))return false
+ endTour();stopRoute()
+ dialogs.forEach(o=>o.close());clearInput()
+ crouch=false;lower=0;targetFov=baseFov
+ modeUI();mouse.resume()
+ $('#toast').classList.remove('show')
+ render(0)
+ return true
+}
+function resumeWalk(announce=true){
+ crouch=false;lower=0
+ if(!wildlife?.id)return
+ wildlife.leave()
+ camera.fov=targetFov=baseFov;camera.updateProjectionMatrix()
+ clearInput();modeUI();mouse.resume()
+ if(announce){hint();toast(coarse?'已回到步行视角':'已回到步行视角　X 蹲下 · C 小动物',2200)}
+}
 function jump(){
  if(!player.flying&&!player.airborne){player.vy=4.6;player.airborne=true}
 }
 function move(dt){
+ if(wildlife?.id){
+  wildlife.rotate((keys.has('ArrowRight')-keys.has('ArrowLeft'))*dt*320,(keys.has('ArrowUp')-keys.has('ArrowDown'))*dt*350)
+  return
+ }
  const p=player,f=p.flying
+ lower=mix(lower,crouch&&!f&&!p.airborne?1.16:0,1-Math.exp(-dt*9.37))
  let tx=+keys.has('KeyD')-keys.has('KeyA')+touch.x,tz=+keys.has('KeyW')-keys.has('KeyS')-touch.z
  let len=Math.max(1,Math.hypot(tx,tz)),run=keys.has('ShiftLeft')||keys.has('ShiftRight')||Math.hypot(touch.x,touch.z)>.85
  const speed=(f?run?74:23:run?9.6:3.65)/len
@@ -216,9 +244,10 @@ function move(dt){
 function render(dt){
  const p=player
  let bob=(reduced||p.airborne||p.flying)?0:sin(p.bob)*.027*clamp(Math.hypot(p.vx,p.vz)/3,0,1)
- camera.position.set(p.x,p.y+bob,p.z)
+ camera.position.set(p.x,p.y+bob-lower,p.z)
  camera.rotation.set(p.pitch,p.yaw,0,'YXZ')
- if(Math.abs(camera.fov-targetFov)>.025){camera.fov=mix(camera.fov,targetFov,1-Math.exp(-dt*13));camera.updateProjectionMatrix()}
+ if(!wildlife?.id&&Math.abs(camera.fov-targetFov)>.025){camera.fov=mix(camera.fov,targetFov,1-Math.exp(-dt*13));camera.updateProjectionMatrix()}
+ wildlife?.tick(dt)
  updateGrass();updateWoods();updateSky(time);animatePlaza(time);cull()
  probeAround();reflectWater();photograph()
  nearestId=step>=0&&overview&&eye&&Math.hypot(p.x-eye[0],p.z-eye[1],p.y-eye[2])<20?
@@ -242,6 +271,8 @@ function lightControls(){
   if((q==='lite')===lightMode)return
   const loc=new URL(location.href)
   loc.searchParams.set('quality',q);loc.searchParams.set('spot',nearestId)
+  if(wildlife.id)loc.searchParams.set('animal',wildlife.id)
+  else loc.searchParams.delete('animal')
   loc.searchParams.set('time',['day','sunset','blue'][tod])
   if(wet.value)loc.searchParams.set('wet','1')
   else loc.searchParams.delete('wet')
@@ -290,6 +321,7 @@ function leaveAir(){
 function controls(){
  window.addEventListener('resize',resize)
  mouse=mouseLook({canvas,look,paused,clearInput,hint,toast})
+ wildlife=createWildlife({player,safe,clearSpot,observe,walk:()=>resumeWalk(),guide:()=>openDialog(dialogs[3])})
  bird=createBird({
   player,
   pause(){
@@ -327,9 +359,23 @@ function controls(){
   }
   if(k==='KeyO'&&!e.repeat&&(!paused()||dialogs[0].open)){bird.open();return}
   if(k==='KeyM'&&!e.repeat){openDialog(dialogs[0]);return}
+  if(k==='KeyC'&&!e.repeat){openDialog(dialogs[3]);return}
   if(paused())return
   if(k==='Space'||k.startsWith('Arrow'))e.preventDefault()
+  if(wildlife.id){
+   if(k==='Escape'){resumeWalk();document.body.classList.remove('clean');return}
+   if(['KeyW','KeyA','KeyS','KeyD','Space','KeyX'].includes(k))resumeWalk(false)
+   if(!e.repeat&&k==='BracketRight'){wildlife.next(1);return}
+   if(!e.repeat&&k==='BracketLeft'){wildlife.next(-1);return}
+   if(!e.repeat&&k==='KeyB'){wildlife.zoom();return}
+  }else if(k==='KeyB'&&!e.repeat&&wildlife.nearbyId){wildlife.nearby();return}
   keys.add(k);if(e.repeat)return
+  if(k==='KeyL')wildlife.interact()
+  if(k==='KeyX'&&!player.flying){
+   const level=crouch?0:1.16
+   player.pitch=clamp(Math.atan2(2*Math.tan(player.pitch)+level-lower,2),-1.475,1.475)
+   crouch=!crouch
+  }
   if(k==='KeyN')openDialog(dialogs[0],true)
   if(step>=0&&k==='KeyB')toggleOverview()
   if(step>=0&&k==='BracketRight')tour(step+1)
@@ -350,7 +396,11 @@ function controls(){
  })
  document.addEventListener('keyup',e=>keys.delete(e.code))
  canvas.addEventListener('contextmenu',e=>e.preventDefault())
- canvas.addEventListener('wheel',e=>{e.preventDefault();targetFov=clamp(targetFov+e.deltaY*.025,31,baseFov+12)},{passive:false})
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault()
+  if(wildlife.id)wildlife.zoom(-e.deltaY*.0019)
+  else targetFov=clamp(targetFov+e.deltaY*.025,31,baseFov+12)
+ },{passive:false})
  canvas.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'||document.pointerLockElement||drag||paused())return
   canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY}
@@ -385,7 +435,7 @@ function controls(){
  dialogs.forEach(d=>{
   d.querySelector('.close').onclick=()=>d.close()
   d.onclick=e=>{if(e.target===d&& !d.querySelector('header').contains(e.target))d.close()}
-  d.onclose=()=>{clearInput();if(!paused())hint()}
+  d.onclose=()=>{clearInput();if(!paused()){if(returnHover)mouse.resume();hint()}}
  })
  const pad=$('#pad')
  function steer(e){
@@ -421,14 +471,16 @@ async function init(){
  changeSurface(query.get('wet')==='1',false)
  const period=['day','sunset','blue'].indexOf(query.get('time'))
  if(period>0)switchTime(period,false)
+ const focus=query.get('animal')||(!['spot','map','test','tour'].some(k=>query.has(k))?'datou':null)
  if(query.has('tour')){
   overview=query.get('view')==='above'
   tour(Math.max(0,newWalk.indexOf(startSpot)))
- }else visit(Number.isInteger(startSpot)&&places[startSpot]?startSpot:0,false)
+ }else if(!focus||!observe(focus))visit(Number.isInteger(startSpot)&&places[startSpot]?startSpot:0,false)
  if(query.get('map')==='3d')bird.open()
- let then=performance.now()
+ let then=performance.now(),frozen=false
  renderer.setAnimationLoop(now=>{
   let dt=clamp((now-then)*.001,0,.065);then=now
+  if(frozen)return
   if(renderer.getContext().isContextLost())return
   if(bird.active){if(!document.hidden)bird.draw();return}
   if(paused()||document.hidden)return
@@ -441,6 +493,12 @@ async function init(){
  document.body.dataset.ready=1;ready=true
  if(new URLSearchParams(location.search).has('test')){
   window.walk={ready,goto:visit,changeSurface,renderAt(t){time=t;render(0)},projects:[...projectById.values()],newWalk,tour,toggleOverview,places,player,safe,route,pathfind,solids,floorAt,render,move,keys,switchTime,
+   wildlife,observe,resumeWalk,freeze(v=true){frozen=v},advance(dt){time+=dt;move(dt);render(dt)},
+   sample(dt){
+    const steps=Math.max(1,Math.ceil(dt*30)),step=dt/steps
+    for(let i=0;i<steps-1;i++){time+=step;move(step);wildlife.tick(step)}
+    time+=step;move(step);render(step)
+   },
    stats(){return {fps:hz,draws:frameStats.calls,triangles:frameStats.triangles,hdr:frameStats.hdr,samples:frameStats.samples,trees:trees.length,forest:{...forestStats},wet:!!wet.value,period:tod,quality:lightMode?'lite':'high',where:places[nearestId][0],x:player.x,y:player.y,z:player.z}}}
  }
 }

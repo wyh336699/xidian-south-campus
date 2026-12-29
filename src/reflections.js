@@ -2,6 +2,8 @@ import {T,scene,renderer,camera,lit,vec,paint,lightDir,clock} from './core.js'
 import {optics,wet} from './optics.js'
 import {lightMode} from './photography.js'
 const water=[]
+// Bird origins and headings on the lake, followed by the three bill positions.
+export const flockWater={value:Array.from({length:6},()=>new T.Vector4(10000,10000,1,0))}
 let probe,cube,reflection,mirrorRT,probePhase=-1
 let centre=vec(1e6,0,0),key=vec(0,0,0)
 const clip=new T.Vector4(),q=new T.Vector4(),tmp=vec()
@@ -112,6 +114,31 @@ export function pond(quiet=false){
      float crossWind=snoise(p*vec2(6.,2.41)+vec2(-age*1.81,age*2.61));
      vec2 bend=(vec2(swells,ripple)*vec2(.098,.053)+vec2(crossWind,ripple)*vec2(.035,.017)-vec2(.0665,.035));
      bend*=${quiet?'.37':'.96'}*(1.-.57*smoothstep(18.,150.,d2));
+     float bodyShade=0.,foam=0.;
+     if(d2<63. && abs(p.y-160.)<13. && abs(p.x+411.)<22.){
+       for(int j=0;j<3;++j){
+         vec4 bird=flockWater[j];
+         vec2 offset=p-bird.xy;
+         if(dot(offset,offset)>10.24)continue;
+         vec2 along=bird.zw,side=vec2(-along.y,along.x);
+         float aft=-dot(offset,along),across=dot(offset,side);
+         float keel=length(vec2(aft*.6,across));
+         float dist=abs(across)-.13-.39*aft;
+         float wake=smoothstep(-.15,.24,aft)*(1.-smoothstep(.22,2.85,aft))
+             *exp(-abs(dist)*5.7);
+         float wave=sin(dist*39.+aft*1.95+clock*3.8);
+         float bow=exp(-abs(keel-.176)*17.);
+         vec4 bill=flockWater[3+j];
+         vec2 drop=p-bill.xy;
+         float radius=length(drop);
+         float rings=smoothstep(.61,.95,bill.z)*exp(-radius*4.1);
+         bend+=.066*wake*wave*(side*sign(across)+.39*along)
+               +.038*bow*offset/max(.03,keel)*sin(keel*74.-clock*4.9)
+               +.085*rings*drop/max(.018,radius)*sin(radius*69.-clock*7.5);
+         bodyShade=max(bodyShade,1.-smoothstep(.103,.368,keel));
+         foam+=.079*wake*max(wave,0.)+.034*bow+.059*rings;
+       }
+     }
      vec3 N=normalize(vec3(bend.x,1.,bend.y));
      vec3 r=reflect(ray,N);
      vec3 env=campusLight(r,vPosW,.82);
@@ -127,6 +154,12 @@ export function pond(quiet=false){
      vec3 deep=outgoingLight*vec3(.46,.93,.93)*(.51+.62*swells)+vec3(.005,.018,.018)*(1.-lit);
      outgoingLight=mix(deep,env*vec3(.9,.963,.97),${quiet?'.266':'.154'}+F*.704);
      outgoingLight+=sunCol*glint*5.4*(1.-lit);
-   `)
+     outgoingLight=outgoingLight*(1.-bodyShade*.53)+foam*vec3(.73,.84,.86)*(1.-.8*lit);
+   `,{flockWater})
+ const compile=m.onBeforeCompile
+ m.onBeforeCompile=shader=>{
+  compile(shader)
+  shader.fragmentShader='uniform vec4 flockWater[6];\n'+shader.fragmentShader
+ }
  return m
 }

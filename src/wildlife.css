@@ -1,0 +1,106 @@
+/* The regular walk stays accessible from every observation point. */
+#hud #wildButton,#animalNearby{position:absolute;left:var(--g);top:calc(var(--g) + 79px);padding:11px 15px;border-radius:14px;font-size:14px;font-weight:560}
+#wildButton svg,#animalNearby svg{width:19px;height:19px}
+#hud #animalNearby{left:50%;top:auto;bottom:calc(73px + var(--g));transform:translateX(-50%);white-space:nowrap}
+#animalBar,#animalNotePanel{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--g);width:max-content;max-width:calc(100vw - 2 * var(--g));border-radius:21px}
+#animalBar{display:flex;align-items:center;gap:6px;padding:10px 12px 10px 8px;box-shadow:0 8px 28px #09171436,inset 0 1px 0 #fff2}
+#animalBar button{height:40px;min-width:36px;flex:none;border-radius:12px;white-space:nowrap;font-size:13.5px}
+#animalBar button:hover,#animalInfo[aria-expanded=true]{background:#ffffff22}
+#animalBar svg{width:20px;height:20px}
+#animalPrev svg{transform:rotate(90deg)}
+#animalNext svg{transform:rotate(-90deg)}
+#animalInfo{color:#e7efed}
+#animalBar #animalZoom{width:61px;background:#ffffff18}
+#animalBar #animalAction{padding:0 13px;background:#ffffff18}
+#animalBar :is(#animalAction,#animalZoom):hover{background:#ffffff2c}
+#animalBar #animalBack{padding:0 17px;background:var(--accent);color:#1b302e;font-weight:650}
+#animalBar #animalBack:hover{background:#ffdc97}
+.animalId{white-space:nowrap;min-width:145px;margin:0 5px;line-height:1.4}
+.animalId>div{display:flex;gap:10px;align-items:baseline}
+#animalName{font-size:18px;letter-spacing:.05em}
+#animalPlace,#animalMark{font-size:12px;letter-spacing:.013em}
+#animalMark{color:#ffda95}
+#animalPlace{color:#dce9e9}
+#animalNotePanel{bottom:calc(var(--g) + 85px);width:386px;padding:15px 20px 14px;border-radius:16px}
+#animalNotePanel p{font-size:14px;margin:0;line-height:1.75}
+#animalSource{display:block;margin-top:6px;color:#ffdb96;font-size:12px}
+.watching #reticle,.watching #modes,.watching #guide,.watching #miniMap,.watching #mobile,.watching #navigator,.watching .credit{display:none}
+.watching #toast{bottom:calc(var(--g) + 87px)}
+#animalGuide{width:min(845px,94vw);max-height:92dvh;background:#f7f6ef}
+#animalGuide[open]{display:flex;flex-direction:column}
+#animalGuide header{flex:none;gap:12px;padding:22px 26px 15px}
+#animalGuide h2{margin:0;letter-spacing:.025em}
+.fieldGuide{overflow:auto;overscroll-behavior:contain;padding:5px 26px 21px;scrollbar-color:#b7c2ba transparent;scrollbar-width:thin}
+.animalGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.animalGrid button{display:grid;grid-template-columns:76px 1fr;gap:12px;border:1px solid #132f381a;justify-items:start;text-align:left;align-items:center;padding:9px;border-radius:16px;background:#fffef9;outline-offset:-2px}
+.animalGrid button[aria-current=true]{border-color:#357976;background:#e6f0e9}
+.animalGrid button:hover,.animalGrid button:focus-visible{border-color:#1e6769;background:#e9f0e8}
+.animalGrid img{width:76px;height:83px;border-radius:10px;display:block;object-fit:cover;background-color:#c9d7d2}
+.animalGrid strong{display:block;font-size:16px}
+.animalGrid small{color:#336359;font-size:12px}
+.animalArea{display:block;margin-top:6px;font-size:12px;color:#607372;line-height:1.38}
+#animalGuide h3{margin:21px 0 0;font-size:17px}
+#animalMemories{margin-top:11px}
+#animalGuide .fieldCredit{margin-top:19px;color:#60736c;font-size:12px}
+@media(max-width:828px){
+ .animalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #hud #wildButton,#hud #animalNearby{font-size:12px;gap:6px;padding:9px 12px;border-radius:11px}
+ #hud #wildButton{top:calc(var(--g) + 62px)}
+ #animalNearby kbd,#wildButton kbd{display:none}
+ #hud #animalNearby{bottom:calc(145px + var(--g))}
+ #animalBar{padding:7px;gap:3px;border-radius:17px}
+ #animalBar button{font-size:12px;min-width:31px;height:37px}
+ #animalBar #animalBack{padding:0 10px}
+ #animalBar #animalZoom{width:46px}
+ .animalId{margin:0;min-width:113px}
+ .animalId>div{gap:6px}
+ #animalName{font-size:15px}
+ #animalPlace,#animalMark{font-size:10.5px;letter-spacing:0}
+ #animalNotePanel{bottom:calc(var(--g) + 75px)}
+ #animalGuide header{padding:17px 16px 10px}
+ #animalGuide header p{font-size:12px}
+ .fieldGuide{padding:4px 15px 17px}
+ .animalGrid button{grid-template-columns:61px 1fr;padding:6px;gap:7px;border-radius:13px}
+ .animalGrid img{width:61px;height:74px}
+ .animalGrid strong{font-size:14px}
+}
+@media(max-width:500px){
+ #animalBar #animalAction{position:absolute;bottom:calc(100% + 9px);right:0;background:var(--glass);padding:0 14px;border:1px solid #ffffff3b;backdrop-filter:blur(12px)}
+ #animalNotePanel{bottom:calc(var(--g) + 116px)}
+ .animalGrid{gap:8px}
+ .animalGrid button{display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:5px;padding:6px}
+ .animalGrid img{width:100%;height:94px;object-position:50% 43%}
+ .animalGrid [data-animal=geese] img{object-position:50% 13%}
+ .animalGrid button>span{padding-left:4px;padding-bottom:3px}
+ .animalGrid strong{display:inline;font-size:14px;margin-right:6px}
+ .animalGrid small{font-size:10px}
+ .animalArea{margin-top:2px;font-size:11px}
+ #animalBar{max-width:calc(100vw - 12px);gap:1px}
+ .animalId{min-width:93px}
+ #animalBar button{min-width:27px}
+ #animalMark{max-width:73px;white-space:normal;text-wrap:balance}
+ #animalBar svg{width:17px;height:17px}
+ #animalBar #animalBack{padding:0 8px}
+}
+@media(max-width:365px){
+ #animalBar #animalZoom{width:35px}
+ #animalPlace{font-size:10px}
+ #animalMark{display:none}
+ #animalBar #animalBack{padding:0 5px}
+}
+@media(max-height:500px){
+ #animalBar{bottom:8px;padding:5px 9px}
+ #animalGuide header{padding:10px 18px}
+ #animalNotePanel{bottom:70px}
+ #animalName{font-size:15px}
+}
+@media(pointer:coarse){
+ body:not(.watching) #hud #wildButton{top:calc(var(--g) + 191px)}
+}
+@media(max-height:490px){
+ body:not(.watching) #hud #wildButton{top:110px;left:calc(var(--g) + 96px)}
+ body:not(.watching):has(#navigator:not([hidden])) #hud #wildButton{top:151px}
+ #hud #animalNearby{bottom:calc(72px + var(--g))}
+}
