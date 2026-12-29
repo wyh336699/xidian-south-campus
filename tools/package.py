@@ -22,12 +22,28 @@ files = [
     "research/viewer/LICENSE", "research/viewer/THIRD_PARTY_NOTICES.md",
     "research/viewer/public/index.js", "research/viewer/public/index.css",
     "research/license_model.txt", "research/references.json", "research/SHA256SUMS",
+    "materials/SOURCES.md",
+    "materials/asphalt_02_diff_1k.jpg",
+    "materials/asphalt_02_disp_1k.jpg",
+    "materials/bark_brown_02_diff_1k.jpg",
+    "materials/bark_brown_02_disp_1k.jpg",
+    "materials/concrete_floor_02_diff_1k.jpg",
+    "materials/concrete_floor_02_nor_gl_1k.jpg",
+    "materials/leafy_grass_diff_1k.jpg",
+    "tools/lighting.cjs",
     "tools/real.py", "tools/build.py", "tools/plan.py", "tools/package.py",
     "tools/test.cjs", "tools/verify.cjs", "tools/routes.cjs", "tools/mouse.cjs",
+    "tools/atlas.cjs", "tools/bird.cjs", "tools/gallery.cjs", "tools/air.cjs", "tools/thumbs.cjs", "tools/access.cjs",
 ]
 files += sorted(p.relative_to(root).as_posix() for p in (root / "src").iterdir()
                 if p.is_file() and p.suffix in (".css", ".html", ".js", ".json"))
-gallery = (root / "建模资料.html").read_text("utf8").replace("const localPhotos=true;", "const localPhotos=false;")
+for view in json.loads((root / 'src/previews.json').read_text('utf8')):
+    files.append('views/%d.webp' % view['id'])
+    if view['station']:
+        files.append('views/%d-above.webp' % view['id'])
+if source_only and viewer.stat().st_size>12582912:
+    raise ValueError('Source archive must use the model-free viewer')
+gallery = (root / "建模资料.html").read_bytes().decode("utf8").replace("const localPhotos=true;", "const localPhotos=false;")
 if "const localPhotos=false;" not in gallery:
     raise ValueError("Gallery template needs updating before packaging")
 materials = json.loads((root / "research/references.json").read_text("utf8"))

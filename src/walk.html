@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>西电漫游 · 西安电子科技大学南校区</title>
+<title>西电漫游 · 南校区秋日写实版</title>
 <meta name="theme-color" content="#122431">
 <style>/*CSS*/</style>
 </head>
@@ -13,7 +13,10 @@
 <rect x="17.5" y="14" width="13.5" height="12.5" fill="currentColor" stroke-width="1.5"/><circle cx="24" cy="20" r="4.5" fill="#1a313a" stroke="none"/><path stroke-width="1.6" d="M24 17.4V20l2 1"/>
 </symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="newSite" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l9-4v17m0-11 5 2v9M9 10v1m0 3v1m0 3v2M19 1v6m-3-3h6"/></symbol>
 <symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.3 8.3 0 1 1 2 7"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
 <symbol id="set" viewBox="0 0 24 24"><path d="M2 18h20M5 21h14M4 14h-2m18 0h2M6 14a6 6 0 0 1 12 0M12 2v3m-8 1 2 2m12 0 2-2"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z"/></symbol>
@@ -40,8 +43,10 @@
   <div><strong>西电南校区</strong><div class="loc"><svg><use href="#pin"/></svg><span id="near">礼仪广场</span></div></div>
  </div>
  <nav>
+  <button class="glass" id="newSites" title="查看近年新增地标 · N" aria-label="查看近年新增地标"><svg><use href="#newSite"/></svg><span>近年新增</span></button>
   <button class="glass" id="day" title="切换时段 · T" aria-label="切换时段"><svg class="gold"><use href="#sun"/></svg><span>晴昼</span></button>
-  <button class="glass" id="openMap" title="打开校园地图 · M"><svg><use href="#map"/></svg><span>校园地图</span><kbd>M</kbd></button>
+  <button class="glass" id="birdButton" title="三维总图 · O" aria-label="三维总图"><svg><use href="#cube"/></svg><span>三维总图</span></button>
+  <button class="glass" id="openMap" title="打开校园地图 · M" aria-label="校园地图"><svg><use href="#map"/></svg><span>校园地图</span><kbd>M</kbd></button>
   <div class="glass icons">
    <button id="snap" title="保存画面 · P" aria-label="保存画面"><svg><use href="#camera"/></svg></button>
    <button id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
@@ -49,6 +54,12 @@
   </div>
  </nav>
  <div id="reticle"></div>
+ <section class="glass" id="tour" hidden aria-label="新建地标导览">
+  <button id="tourPrev" aria-label="上一站">‹</button>
+  <div><p id="tourMeta"></p><strong id="tourStop"></strong><a id="tourSource" target="_blank" rel="noopener noreferrer">校方资料 ↗</a></div>
+  <button id="tourLook" title="切换地面与全貌（B）" aria-pressed="false">看全貌</button>
+  <button id="tourNext" aria-label="下一站">下一站 ›</button><button id="endTour" aria-label="结束导览"><svg><use href="#close"/></svg></button>
+ </section>
  <div id="navigator" class="glass" hidden><svg id="bearing"><use href="#flight"/></svg><b id="destination"></b><span id="distance"></span><button aria-label="结束路线" id="stopRoute"><svg><use href="#close"/></svg></button></div>
  <button id="miniMap" aria-label="打开附近地图" title="查看校园地图 · M">
   <canvas id="mini" width="360" height="360"></canvas>
@@ -70,20 +81,68 @@
   <button class="glass" id="jumpButton">跳跃</button><button class="glass" id="downButton" hidden>下降</button>
  </div>
 </div>
+<section id="birdMap" role="region" aria-label="三维校园总图" hidden>
+ <div id="birdPlane" tabindex="-1">
+  <svg id="birdLeads" aria-hidden="true"></svg>
+  <div id="hereDot" title="当前位置" role="img" aria-label="当前位置"></div>
+  <div id="birdPins"></div>
+ </div>
+ <div class="mapTitle"><svg><use href="#tower"/></svg><div><strong>西电南校区</strong><small>三维总图 · 2026</small></div></div>
+ <div class="birdTop">
+  <button id="flatButton" title="平面地图与搜索 · M"><svg><use href="#map"/></svg>平面地图</button>
+  <button id="leaveBird" title="返回原位 · Esc"><svg><use href="#walk"/></svg>返回漫游</button>
+ </div>
+ <div class="birdFilter" aria-label="标注显示">
+  <button data-layer="all" aria-pressed="true">全校</button><button data-layer="new" aria-pressed="false">近年新增</button><button data-layer="none" aria-pressed="false">隐藏标注</button>
+ </div>
+ <div class="birdTools">
+  <button id="birdReset" aria-label="复位并朝北" title="旋转至地理北朝上"><span><b>N</b><i></i></span></button>
+  <button id="birdIn" title="放大" aria-label="放大">+</button><button id="birdOut" title="缩小" aria-label="缩小">−</button>
+  <button id="birdHere" title="定位到我" aria-label="定位到我"><svg><use href="#pin"/></svg></button>
+ </div>
+ <div class="birdBottom">
+  <button id="birdCCW" title="向左旋转" aria-label="向左旋转"><svg><use href="#rotate"/></svg></button>
+  <button id="birdFit" title="查看全校">查看全校</button>
+  <button id="birdCW" title="向右旋转" aria-label="向右旋转"><svg><use href="#rotate"/></svg></button>
+ </div>
+ <div id="birdHint"><span>点楼名进入漫游</span><span>拖动平移</span><span>右键旋转</span><span>滚轮缩放</span></div>
+ <a id="birdOSM" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · 漫游示意图</a>
+</section>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="atlas" aria-label="校园地图">
- <header><div><h2>校园地图</h2><p>点击地图上的地标或列表中的地点前往。</p></div><div class="choose"><button id="warp" class="current">直接前往</button><button id="onfoot">步行引导</button></div><button class="close" aria-label="关闭地图"><svg><use href="#close"/></svg></button></header>
+ <header><div><h2>校园地图 <small>长安校区 · 2026</small></h2><p>点选地点前往，拖动平移，滚轮或双指缩放。</p></div><div class="choose"><button id="warp" class="current">直接前往</button><button id="onfoot">步行引导</button></div><button class="close" aria-label="关闭地图"><svg><use href="#close"/></svg></button></header>
  <div id="mapLayout">
-  <div class="mapPanel"><div id="markers"><canvas id="campus" width="1445" height="1165"></canvas><span class="north">N</span></div>
-   <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · 地图为场景示意</a>
+  <div class="mapPanel">
+   <div id="markers" tabindex="0" aria-label="全校示意图，可拖动、缩放及选择地标"><canvas id="campus"></canvas></div>
+   <div id="compass" aria-label="指向地理北，图面上方为北门方向"><b>N</b><i></i></div>
+   <button id="mapBird" title="打开三维总图 · O"><svg><use href="#cube"/></svg>三维总图</button>
+   <div id="scaleBar"></div>
+   <div id="mapKeys"><span>近年新增</span><span>其他建筑</span></div>
+   <div id="zooms"><button id="zoomIn" title="放大" aria-label="放大">+</button><button id="zoomOut" title="缩小" aria-label="缩小">−</button><button id="locate" title="定位到我" aria-label="定位到我"><svg><use href="#pin"/></svg></button></div>
+   <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · 漫游示意图</a>
    <button id="extent">查看全校</button>
   </div>
-  <div id="directory"><input type="search" id="find" placeholder="搜索地点" aria-label="搜索地点"><span id="empty" hidden>没有找到这个地点</span></div>
+  <aside id="browse">
+   <input type="search" id="find" placeholder="搜索地点，如 23 号、游泳馆" aria-label="搜索地点">
+   <div id="filters"><button data-filter="all">全部</button><button data-filter="recent">近年新增</button><button data-filter="learn">教学</button><button data-filter="hall">公寓</button><button data-filter="life">生活</button><button data-filter="out">景观</button></div>
+   <button id="startTour" hidden><span>近年地标 · 11 站</span><b>开始 ›</b></button>
+   <div id="directory"><span id="empty" hidden>没有找到这个地点</span></div>
+   <div id="siteInfo" hidden><b></b><p></p><a target="_blank" rel="noopener noreferrer">查看校方项目资料 ↗</a></div>
+  </aside>
  </div>
 </dialog>
 <dialog id="helpPanel" aria-label="漫游指南">
  <header><h2>漫游指南</h2><button class="close" aria-label="关闭帮助"><svg><use href="#close"/></svg></button></header>
  <div class="helpContent">
+  <section id="lighting" aria-label="画面设置">
+   <div class="graphicsRow"><strong>画质</strong><div class="segments"><button id="modeHigh">高画质</button><button id="modeLite">流畅</button></div></div>
+   <div class="graphicsRow"><strong>路面 <kbd>Y</kbd></strong><div class="segments"><button id="groundDry">干燥</button><button id="groundWet">雨后</button></div></div>
+   <p><span id="qualityMessage"></span>切换画质会重新加载并回到附近地标。</p>
+  </section>
+  <section id="favourites" aria-label="推荐光影">
+   <button data-spot="13" data-phase="0">银杏大道</button><button data-spot="30" data-phase="0">23 号公寓</button><button data-spot="49" data-phase="1">湖畔夕照</button>
+   <button data-spot="13" data-phase="1" data-wet="1">雨后银杏</button><button data-spot="21" data-phase="2" data-wet="1">雨后教学楼</button><button data-spot="2" data-phase="2">图书馆夜景</button>
+  </section>
   <p>移动鼠标即可环视，无需按住鼠标。单击场景可锁定鼠标并连续转身。按 Esc 暂停跟随，单击画面恢复。触屏上用左侧摇杆移动，在右侧滑动转向。</p>
   <div class="shortcuts">
    <span><kbd>W A S D</kbd> 移动</span><span><kbd>方向键</kbd> 环视</span>
@@ -95,10 +154,13 @@
    <span><kbd>V</kbd> 实景航拍</span><span><kbd>滚轮</kbd> 缩放</span>
    <span><kbd>G</kbd> 校方全景</span><span><kbd>Esc</kbd> 释放鼠标</span>
   </div>
-  <p>可在校园地图中改选「步行引导」并点击地标。沿绿色箭头行走，点击上方目的地旁的 × 结束引导。</p><h3>关于场景</h3>
-  <p><a id="materials" href="建模资料.html" target="_blank" rel="noopener">查看建模资料与来源 ↗</a></p>
-  <p>依据<a href="https://gis.xidian.edu.cn/" target="_blank" rel="noopener">学校地图</a>、<a href="https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm" target="_blank" rel="noopener">校园照片</a>和 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 路网进行的室外近似建模。楼高、景观和部分建筑经过简化，仅供漫游体验。</p>
-  <p>实景航拍使用 <a href="https://github.com/yuhaowang774/xdu-south-campus-3dgs" target="_blank" rel="noopener">yuhaowang774 的西安电子科技大学南校区 3DGS 模型</a>，遵循 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>，仅限非商业用途。实景文件单独加载，需要较多显存。</p>
+  <p>按 O 展开可旋转的三维校园总图。右键拖动可环绕和调整俯角，双指可缩放和旋转。选择楼名即可走到楼下，按 Esc 回到原位。</p>
+  <p>按 N 快速查看近年新增的 11 处地标，选择「开始」即可逐站浏览。按 B 切换楼下与全貌，用 [ 和 ] 切换站点。地图可通过拖动、滚轮或双指操作，搜索支持楼号和常用简称。</p><p>可在校园地图中改选「步行引导」并点击地标。沿绿色箭头行走，点击上方目的地旁的 × 结束引导。</p><h3>关于场景</h3>
+  <p><a id="materials" href="建模资料.html" target="_blank" rel="noopener">打开场景图册与建模资料 ↗</a></p>
+  <p>平面图上方朝校园北门，指北针标记近似地理北。18–22 号公寓按组团定位。实景资料与建模时间不同，部分楼体在航拍中尚未完工。</p>
+  <p>新版依据<a href="https://jjc.xidian.edu.cn/xwdt1.htm" target="_blank" rel="noopener">基本建设处项目资料</a>、<a href="https://news.xidian.edu.cn/info/2106/306986.htm" target="_blank" rel="noopener">校方 2026 年建设进展</a>、<a href="https://gis.xidian.edu.cn/" target="_blank" rel="noopener">学校地图</a>、<a href="https://www.xidian.edu.cn/xxgk/xydy/xyfj/7.htm" target="_blank" rel="noopener">校园照片</a>和 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 路网进行的室外近似建模。楼高、景观和部分建筑经过简化，仅供漫游体验。</p>
+  <p>秋日写实版使用 <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven 的 CC0 材质</a>。树种分布、灯光和窗后的室内细节为视觉模拟。</p>
+  <p>实景航拍使用 <a href="https://github.com/yuhaowang774/xdu-south-campus-3dgs" target="_blank" rel="noopener">yuhaowang774 的西安电子科技大学南校区 3DGS 模型</a>，遵循 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>，仅限非商业用途。实景文件单独加载，需要较多显存。仅带查看器的版本会提示选择本地模型文件。</p>
  </div>
 </dialog>
 <dialog id="vrPanel" aria-label="校方全景">

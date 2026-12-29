@@ -1,0 +1,506 @@
+[
+ {
+  "id": 0,
+  "name": "礼仪广场",
+  "short": "礼仪广场",
+  "air": 1,
+  "station": 0
+ },
+ {
+  "id": 1,
+  "name": "观光塔",
+  "short": "观光塔",
+  "air": 2,
+  "station": 0
+ },
+ {
+  "id": 2,
+  "name": "图书馆",
+  "short": "图书馆",
+  "air": 3,
+  "station": 0
+ },
+ {
+  "id": 3,
+  "name": "远望谷体育馆",
+  "short": "体育馆",
+  "air": 4,
+  "station": 0
+ },
+ {
+  "id": 4,
+  "name": "东门",
+  "short": "东门",
+  "air": 5,
+  "station": 0
+ },
+ {
+  "id": 5,
+  "name": "巨构教学楼",
+  "short": "教学楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 6,
+  "name": "海棠餐厅",
+  "short": "海棠",
+  "air": 7,
+  "station": 0
+ },
+ {
+  "id": 7,
+  "name": "竹园餐厅",
+  "short": "竹园",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 8,
+  "name": "丁香餐厅",
+  "short": "丁香",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 9,
+  "name": "北操场",
+  "short": "北操场",
+  "air": 32,
+  "station": 0
+ },
+ {
+  "id": 10,
+  "name": "南操场",
+  "short": "南操场",
+  "air": 33,
+  "station": 0
+ },
+ {
+  "id": 11,
+  "name": "信远楼",
+  "short": "信远楼",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 12,
+  "name": "网安大楼",
+  "short": "网安大楼",
+  "air": 10,
+  "station": 0
+ },
+ {
+  "id": 13,
+  "name": "银杏大道",
+  "short": "银杏大道",
+  "air": 5,
+  "station": 0
+ },
+ {
+  "id": 14,
+  "name": "北门",
+  "short": "北门",
+  "air": 25,
+  "station": 0
+ },
+ {
+  "id": 15,
+  "name": "西门",
+  "short": "西门",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 16,
+  "name": "大学生活动中心",
+  "short": "大活",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 17,
+  "name": "主雕塑",
+  "short": "主雕塑",
+  "air": 30,
+  "station": 0
+ },
+ {
+  "id": 18,
+  "name": "工程训练中心",
+  "short": "工训中心",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 19,
+  "name": "梧桐大道",
+  "short": "梧桐大道",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 20,
+  "name": "FAST 缩比实验场",
+  "short": "FAST 实验场",
+  "air": 31,
+  "station": 0
+ },
+ {
+  "id": 21,
+  "name": "A 楼",
+  "short": "A 楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 22,
+  "name": "B 楼",
+  "short": "B 楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 23,
+  "name": "C 楼",
+  "short": "C 楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 24,
+  "name": "E 楼",
+  "short": "E 楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 25,
+  "name": "F 楼",
+  "short": "F 楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 26,
+  "name": "G 楼",
+  "short": "G 楼",
+  "air": 6,
+  "station": 0
+ },
+ {
+  "id": 27,
+  "name": "D 楼",
+  "short": "D 楼",
+  "air": 2,
+  "station": 0
+ },
+ {
+  "id": 28,
+  "name": "行政楼",
+  "short": "行政楼",
+  "air": 5,
+  "station": 0
+ },
+ {
+  "id": 29,
+  "name": "博物馆",
+  "short": "博物馆",
+  "air": 11,
+  "station": 0
+ },
+ {
+  "id": 30,
+  "name": "23 号学生公寓",
+  "short": "23 号公寓",
+  "air": 12,
+  "station": 1
+ },
+ {
+  "id": 31,
+  "name": "未来信息科技创新研究大楼",
+  "short": "未来信息大楼",
+  "air": 13,
+  "station": 10
+ },
+ {
+  "id": 32,
+  "name": "测试分析中心大楼",
+  "short": "测试分析中心",
+  "air": 14,
+  "station": 11
+ },
+ {
+  "id": 33,
+  "name": "终南游泳馆",
+  "short": "游泳馆",
+  "air": 15,
+  "station": 8
+ },
+ {
+  "id": 34,
+  "name": "半导体国家工程研究中心实验大楼",
+  "short": "半导体国工楼",
+  "air": 16,
+  "station": 9
+ },
+ {
+  "id": 35,
+  "name": "研究生公寓一期",
+  "short": "研寓一期",
+  "air": 17,
+  "station": 3
+ },
+ {
+  "id": 36,
+  "name": "研究生公寓二期",
+  "short": "研寓二期",
+  "air": 18,
+  "station": 4
+ },
+ {
+  "id": 37,
+  "name": "单身教师公寓",
+  "short": "教师公寓",
+  "air": 19,
+  "station": 6
+ },
+ {
+  "id": 38,
+  "name": "校医院",
+  "short": "校医院",
+  "air": 20,
+  "station": 2
+ },
+ {
+  "id": 39,
+  "name": "西北门",
+  "short": "西北门",
+  "air": 21,
+  "station": 0
+ },
+ {
+  "id": 40,
+  "name": "海棠九号楼",
+  "short": "九号楼",
+  "air": 22,
+  "station": 0
+ },
+ {
+  "id": 41,
+  "name": "西南家属区",
+  "short": "西南家属区",
+  "air": 23,
+  "station": 0
+ },
+ {
+  "id": 42,
+  "name": "东南家属区",
+  "short": "东南家属区",
+  "air": 24,
+  "station": 0
+ },
+ {
+  "id": 43,
+  "name": "竹园公寓",
+  "short": "竹园公寓",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 44,
+  "name": "丁香公寓",
+  "short": "丁香公寓",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 45,
+  "name": "新综合楼",
+  "short": "新综合楼",
+  "air": 25,
+  "station": 0
+ },
+ {
+  "id": 46,
+  "name": "老综合楼",
+  "short": "老综合楼",
+  "air": 25,
+  "station": 0
+ },
+ {
+  "id": 47,
+  "name": "会议中心",
+  "short": "会议中心",
+  "air": 26,
+  "station": 0
+ },
+ {
+  "id": 48,
+  "name": "中心花园",
+  "short": "中心花园",
+  "air": 27,
+  "station": 0
+ },
+ {
+  "id": 49,
+  "name": "湖畔步道",
+  "short": "湖畔步道",
+  "air": 28,
+  "station": 0
+ },
+ {
+  "id": 50,
+  "name": "逐日工程验证塔",
+  "short": "逐日工程",
+  "air": 35,
+  "station": 5
+ },
+ {
+  "id": 51,
+  "name": "北区网球场",
+  "short": "网球场",
+  "air": 32,
+  "station": 0
+ },
+ {
+  "id": 52,
+  "name": "北区篮球场",
+  "short": "篮球场",
+  "air": 32,
+  "station": 0
+ },
+ {
+  "id": 53,
+  "name": "室外游泳池",
+  "short": "露天泳池",
+  "air": 32,
+  "station": 0
+ },
+ {
+  "id": 54,
+  "name": "乒乓球场",
+  "short": "乒乓球",
+  "air": 32,
+  "station": 0
+ },
+ {
+  "id": 55,
+  "name": "南区球场",
+  "short": "南区球场",
+  "air": 33,
+  "station": 0
+ },
+ {
+  "id": 56,
+  "name": "东区球场",
+  "short": "东区球场",
+  "air": 15,
+  "station": 0
+ },
+ {
+  "id": 57,
+  "name": "竹园公寓 1 号楼",
+  "short": "竹园1号",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 58,
+  "name": "竹园公寓 2 号楼",
+  "short": "竹园2号",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 59,
+  "name": "竹园公寓 3 号楼",
+  "short": "竹园3号",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 60,
+  "name": "竹园公寓 4 号楼",
+  "short": "竹园4号",
+  "air": 8,
+  "station": 0
+ },
+ {
+  "id": 61,
+  "name": "海棠公寓 5 号楼",
+  "short": "海棠5号",
+  "air": 7,
+  "station": 0
+ },
+ {
+  "id": 62,
+  "name": "海棠公寓 6 号楼",
+  "short": "海棠6号",
+  "air": 7,
+  "station": 0
+ },
+ {
+  "id": 63,
+  "name": "海棠公寓 7 号楼",
+  "short": "海棠7号",
+  "air": 7,
+  "station": 0
+ },
+ {
+  "id": 64,
+  "name": "海棠公寓 8 号楼",
+  "short": "海棠8号",
+  "air": 7,
+  "station": 0
+ },
+ {
+  "id": 65,
+  "name": "海棠公寓 10 号楼",
+  "short": "海棠10号",
+  "air": 7,
+  "station": 0
+ },
+ {
+  "id": 66,
+  "name": "丁香公寓 11 号楼",
+  "short": "丁香11号",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 67,
+  "name": "丁香公寓 12 号楼",
+  "short": "丁香12号",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 68,
+  "name": "丁香公寓 13 号楼",
+  "short": "丁香13号",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 69,
+  "name": "丁香公寓 14 号楼",
+  "short": "丁香14号",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 70,
+  "name": "丁香公寓 15 号楼",
+  "short": "丁香15号",
+  "air": 9,
+  "station": 0
+ },
+ {
+  "id": 71,
+  "name": "网安天下·智创未来",
+  "short": "网安主题雕塑",
+  "air": 10,
+  "station": 7
+ }
+]

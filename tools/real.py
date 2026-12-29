@@ -1,12 +1,19 @@
 """Build the air viewer from the upstream SOG or recover its exact bytes from a previous build."""
 from pathlib import Path
-import base64,hashlib,re,tempfile,sys
+import argparse,base64,hashlib,re,tempfile
 R=Path(__file__).resolve().parents[1]
 v=R/'research/viewer/public'
-model=R/'research/xdu-south-campus-cropped-8.0m.sog'
-path=R/'reality.html'
-lite='--lite' in sys.argv
-if lite:path=R/'reality-lite.html'
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--lite',action='store_true',help='Build a local-file picker and omit model bytes')
+cli.add_argument('--model',type=Path,help='Path to the original cropped SOG file')
+cli.add_argument('--output',type=Path,help='Output HTML path')
+args=cli.parse_args()
+model=args.model or R/'research/xdu-south-campus-cropped-8.0m.sog'
+lite=args.lite
+path=(args.output or R/('reality-lite.html' if lite else 'reality.html')).resolve()
+if path.suffix.lower()!='.html' or path==model.resolve():
+ raise ValueError('Choose an HTML destination different from the model')
+path.parent.mkdir(parents=True,exist_ok=True)
 checksum='db8fd155c23b635c56407844cc0468e8d23ed004b4e758fde7c9906a78486533'
 def chunks():
  if model.is_file():
@@ -33,7 +40,7 @@ if lite:
  path.write_bytes((before+picker+after).encode('utf8'))
  print(path.name,path.stat().st_size)
  raise SystemExit(0)
-with tempfile.TemporaryDirectory(dir=R) as temp:
+with tempfile.TemporaryDirectory(dir=path.parent) as temp:
  build=Path(temp)/path.name
  with build.open('wb') as f:
   f.write(before.encode('utf8'))

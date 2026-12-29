@@ -1,11 +1,17 @@
+import {contact} from './contact.js'
+import {energize} from './beacons.js'
 import {T,PI,tau,sin,cos,vec,color,rand,pick,clamp,scene,surface,texture,register,instance,box,rod,cylinder,ball,block,diskBlock,label,addMesh,lit,isSolid,within} from './core.js'
+import {streetscape} from './avenues.js'
 import {roads,tintGround,lawn} from './grounds.js'
+import {experiments} from './solar.js'
+import {landscape} from './landscape.js'
 const steel=0x4e5c61,black=0x20272d,brown=0x9c5735,linen=0xedeadb,silver=0xc2c8c8,brass=0xd8a950
 const bulbs=[]
 let glow,beam
 function lamp(x,z,tall=false){
  if(isSolid(x,z,.6))return
  const h=tall?8.4:5.6
+ contact(x,z,.77,.77,0,.62)
  cylinder(x,h/2,z,.079,h,steel,10,'m',3)
  cylinder(x,.38,z,.156,.76,steel,10,'m',1)
  cylinder(x,.76,z,.162,.066,brass,10,'m',1)
@@ -24,6 +30,7 @@ function lamp(x,z,tall=false){
  bulbs.push([x,h+.15,z])
 }
 function lights(){
+ energize(bulbs)
  let c=surface(128),f=c.createRadialGradient(64,64,0,64,64,64)
  f.addColorStop(0,'rgba(255,229,165,1)');f.addColorStop(.09,'rgba(255,215,140,.68)');f.addColorStop(.28,'rgba(255,172,80,.22)');f.addColorStop(1,'rgba(255,163,55,0)')
  c.fillStyle=f;c.fillRect(0,0,128,128)
@@ -36,7 +43,7 @@ function lights(){
  for(let [x,h,z] of bulbs)instance('pool',x,.051,z,h*2.5,1,h*2.5,0xffd686,0,'pool',5)
 }
 export function switchLights(){
- glow.opacity=lit.value*.74;beam.opacity=lit.value*.46;glow.visible=beam.visible=lit.value>.05
+ glow.opacity=lit.value*.94;beam.opacity=lit.value*.033;glow.visible=beam.visible=lit.value>.05
 }
 function bench(x,z,a=0){
  function piece(u,y,v,w,h,d,c){
@@ -50,7 +57,9 @@ function bench(x,z,a=0){
  }
  for(let i=0;i<5;i++)piece(0,.473,i*.121-.242,2.24,.071,.107,brown)
  for(let i=0;i<3;i++)piece(0,.596+i*.13,-.27,2.24,.115,.07,brown)
- block(x,z,a===0||a===PI?2.25:.6,a===0||a===PI?.6:2.25)
+ contact(x,z,3.05,1.23,a,.37)
+ for(let i of [-1,1])contact(x+i*.9*cos(a),z-i*.9*sin(a),.41,.923,a,.68)
+ block(x,z,2.25,.6,0,a)
  tintGround(x,z,2.03,.55)
 }
 function bike(x,z,a=0){
@@ -96,34 +105,43 @@ function bus(x,z){
  box(x,3,z,10.72,.24,2.58,cream)
  box(x-.5,3.22,z,4.83,.27,1.8,0xb1b9b3)
  for(let s of [-1,1]){
-  for(let i=0;i<7;i++)box(x-4.51+1.48*i,2.11,z+s*1.354,1.37,1.23,.04,0x234550,0,'g')
+  for(let i=0;i<7;i++)box(x-4.51+1.48*i,2.11,z+s*1.354,1.37,1.23,.04,0x234550,0,'screen')
   box(x,1.23,z+s*1.353,10.78,.17,.065,linen)
   for(let i of [-1,1])instance('c',x+i*3.22,.535,z+s*1.24,.53,.32,.53,black,[PI/2,0,0])
   for(let i of [-1,1])instance('c',x+i*3.22,.535,z+s*1.24,.29,.345,.29,0x7f8986,[PI/2,0,0])
-  label({text:'西安电子科技大学',x,y:.88,z:z+s*1.357,w:3.95,h:.56,ry:s>0?0:PI,ink:'#fffbe6',font:'bold 133px KaiTi,serif'})
-  for(let i of [-1,1])box(x+s*5.41,.84,z+i*.91,.09,.22,.44,0xffedd2,0,'l')
+  label({text:'西安电子科技大学',x:x+.68,y:.88,z:z+s*1.357,w:3.64,h:.56,ry:s>0?0:PI,ink:'#fffbe6',font:'bold 133px KaiTi,serif'})
+ }
+ contact(x,z,13.6,4.08,0,.79)
+ for(let s of [-1,1]){
+  for(let i of [-1,1]){
+   contact(x+i*3.22,z+s*1.24,1.38,.72,0,.73)
+   instance('r',x+i*3.22,.535,z+s*1.28,.182,.316,.182,0x41484b,[PI/2,0,0],'m',1)
+   instance('r',x+i*3.22,.535,z+s*1.306,.087,.316,.087,0xaaa597,[PI/2,0,0],'m',1)
+  }
+  box(x+s*5.469,2.122,z,.05,1.353,2.528,0x223c41,0,'screen',3)
+  if(s>0)for(let v of [-1,1])rod(x+5.517,1.55,z+v*.377,x+5.516,1.93,z+v*1.065,.024,black,1)
+  box(x+s*5.506,2.594,z,.04,.489,2.445,0x171c1e)
+  label({text:s>0?'校 园 巴 士':'校 园 班 车',x:x+s*5.538,y:2.599,z,w:1.98,h:.315,ry:s*PI/2,ink:'#ffac46',unlit:true,font:'600 141px "Microsoft YaHei"'})
+  box(x+s*5.425,.641,z,.103,.193,2.591,0x292e2b)
+  box(x+s*5.488,.739,z,.05,.165,.5,0x29597c)
+  for(let v of [-1,1]){
+   box(x+s*5.422,.913,z+v*.913,.116,.32,.546,0x202927)
+   box(x+s*5.491,.924,z+v*.913,.046,.182,.431,s>0?0xf2efda:0xa82913,0,s>0?'l':'m')
+   box(x+s*5.49,1.123,z+v*1.029,.046,.049,.387,0xe79742)
+   if(s>0)box(x+5.448,2.554,z+v*1.518,.104,.083,.472,0x292e2b)
+   if(s>0)box(x+5.53,2.275,z+v*1.746,.175,.483,.189,0x292e2b)
+  }
+  for(let i=0;i<4;i++)box(x+s*5.493,1.022+.072*i,z,.06,.032,1.094,0x3f5348)
+  box(x,2.431,z+s*1.388,10.724,.026,.036,steel,'m',1)
+  for(let u of [-2.08,4.61]){
+   box(x+u,1.49,z+s*1.387,1.145,2.212,.063,0x242a2a)
+   for(let a of [-.253,.253])box(x+u+a,1.63,z+s*1.429,.433,1.789,.04,0x2a414e,0,'screen',3)
+  }
  }
  groundShadow(x,z);block(x,z,10.94,2.75)
 }
 function groundShadow(x,z){tintGround(x,z,8,.72,.43)}
 const cream=0xe1e5dd
-function researchRing(){
- let x=-324,z=235
- cylinder(x,1,z,16,2,0x9daba7,64);diskBlock(x,z,16)
- for(let j=0;j<3;j++){
-  let a=tau*j/3
-  box(x+25*cos(a),4,z+25*sin(a),13,8,14,0xb6afa2,-a)
-  diskBlock(x+25*cos(a),z+25*sin(a),7)
- }
- for(let i=0;i<30;i++){
-  let a=i*tau/30,b=(i+1)*tau/30,r=21
-  let X=x+r*cos(a),Z=z+r*sin(a),u=x+r*cos(b),v=z+r*sin(b)
-  if(i%10<2){cylinder(X,23,Z,.46,46,0x858e96);diskBlock(X,Z,.46)}
-  for(let j=0;j<3;j++)rod(X,45-j*2.2,Z,u,45-j*2.2,v,.13,0xa2acb5)
-  rod(X,40.6,Z,u,45,v,.123,0x99aabb)
-  rod(X,45,Z,u,40.6,v,.125,0x8797a8)
- }
-}
 export function street(){
  for(let {walk,p,w,n} of roads){
   if(walk||!n)continue
@@ -164,6 +182,7 @@ export function street(){
  parking(129,-24,13,PI/2);parking(-488,-23,15,PI/2);parking(332,68,12,PI/2)
  parking(-420,419,15,PI/2);parking(-307,-348,13,PI/2);parking(119,-260,18,PI/2)
  bus(-115,-30);bus(158,-33);bus(378,80)
- researchRing()
- lights();switchLights()
+ experiments()
+ streetscape({lamp,bike,guide,bench})
+ landscape({bench,lamp});lights();switchLights()
 }

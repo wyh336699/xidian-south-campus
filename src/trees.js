@@ -1,5 +1,23 @@
+import {bushTexture,blossom} from './garden.js'
 import {T,PI,tau,sin,cos,rand,pick,clamp,color,vec,surface,texture,register,instance,box,cylinder,rod,ball,diskBlock,within,isSolid,plan,mobile,paint} from './core.js'
-import {roads,tintGround,lawn,lake} from './grounds.js'
+import {plant} from './woodland.js'
+import {roads,tintGround,lawn,inWater,onDoorstep} from './grounds.js'
+import {places} from './places.js'
+const vistas=places.slice(1).map(([n,x,z,X,Z],i)=>{
+ // Keep the planted clearance along the original lakeside path even after moving its view nearer the water.
+ if(i+1===49){x=-402;z=148;X=-452;Z=162}
+ const d=Math.hypot(X-x,Z-z)
+ return {x,z,ux:(X-x)/d,uz:(Z-z)/d,l:Math.min(i>=29?62:29,d-2),width:i>=29?5.3:3.9}
+})
+export function inView(x,z){
+ for(const v of vistas){
+  const dx=x-v.x,dz=z-v.z
+  if(Math.abs(dx)>70||Math.abs(dz)>70)continue
+  const p=dx*v.ux+dz*v.uz
+  if(p> -3&&p<v.l&&Math.abs(dx*v.uz-dz*v.ux)<v.width+Math.min(4,p*.115))return true
+ }
+ return false
+}
 // A shared cluster of tilted sprays. Normals follow the canopy volume, not the flat leaves.
 function foliageShape(){
  let pos=[],uv=[],norm=[],idx=[],col=[]
@@ -9,7 +27,7 @@ function foliageShape(){
    let P=vec(w*(u-.5),h*(v-.5),0).applyEuler(rot).add(vec(x,y,z))
    pos.push(P.x,P.y,P.z);uv.push(u,v)
    let n=vec(P.x,P.y+.42,P.z).normalize();norm.push(n.x,n.y,n.z)
-   let k=clamp(.95+P.y*.79,.4,1.4)
+   let k=clamp(1.+P.y*1.17,.34,1.48)
    col.push(k,k,k)
   }
   idx.push(j,j+2,j+3,j,j+3,j+1)
@@ -26,62 +44,55 @@ function foliageShape(){
  return g
 }
 function leaves(){
- const c=surface(640)
- function dot(x,y,w,h,a,col){
-  c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,a,0,tau);c.fill()
- }
- function sprig(x,y,r,k){
-  let shade=rand(.5,1.04)
-  for(let i=0;i<125;i++){
-   let a=rand(0,tau),u=Math.pow(rand(),.62)*r,X=x+cos(a)*u,Y=y+sin(a)*u*.79
-   let n=clamp(Math.round(238*shade*rand(.52,1.31)*(1-(Y-y)/r*.34)),48,255)
-   dot(X,Y,rand(3,8)*k,rand(2,4.9)*k,rand(-1.8,1.8),'rgb('+n+','+n+','+n+')')
-  }
- }
- for(let i=0;i<138;i++){
-  let a=i*2.4,d=rand(10,236),x=320+d*cos(a),y=320+d*sin(a),r=rand(28,74)
-  sprig(x,y,r,1)
- }
- let m=paint(new T.MeshLambertMaterial({map:texture(c),side:T.DoubleSide,vertexColors:true,alphaTest:.31,alphaToCoverage:false}),'',`
+ // Keep the layout seed aligned with the earlier ground plan.
+ for(let i=0;i<138*(3+125*6);i++)rand()
+ let m=paint(new T.MeshLambertMaterial({map:bushTexture(),side:T.DoubleSide,vertexColors:true,alphaTest:.31,alphaToCoverage:false}),'',`
   outgoingLight+=diffuseColor.rgb*(.21-.13*lit);
   outgoingLight+=sunCol*diffuseColor.rgb*.24*pow(max(0.,dot(normalize(vPosW-cameraPosition),lightDir)),1.7);`)
+ // Wind follows world position so adjacent clusters on a branch move together.
+ const finishLeaves=m.onBeforeCompile
+ m.onBeforeCompile=s=>{
+  finishLeaves(s)
+  s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);')
+  s.vertexShader='uniform float clock;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   #ifdef USE_INSTANCING
+    vec3 root=instanceMatrix[3].xyz;
+    float wave=clock*1.62+root.x*.22+root.z*.17+sin(root.y*.4+clock*.48);
+    float flex=.006+max(0.,position.y+.24)*.017;
+    transformed.x+=flex*(sin(wave)+.33*sin(wave*2.73+position.z*3.3));
+    transformed.z+=cos(wave*.88+position.x)*flex*.56;
+   #endif
+  `)
+ }
  m.shadowSide=T.DoubleSide
  register('le',foliageShape(),m)
  register('wood',new T.CylinderGeometry(.57,1,1,7),null)
 }
-const landColors=[0x578141,0x7d9434,0x628736,0x87a744,0x486f38,0x466b32,0x8f9d3f,0xc87a26,0xe8a02a,0xeab620,0xa6a53a,0x688030]
+const landColors=[0x55844e,0x84933c,0x679044,0x88a248,0x467445,0x386135,0x919c47,0xc16e30,0xd49735,0xe5b229,0x9fa342,0x698539]
 const autumn=[0xf6bc31,0xe4af23,0xef9719,0xf4c436,0xfbd138,0xe3b024]
 export const trees=[]
 const quota=new Set()
 function leaf(x,y,z,w,h,d,c,q=3){
- instance('le',x,y,z,w,h,d,c,rand(0,tau),'le',q)
+ const yaw=rand(0,tau)
+ if(!onDoorstep(x,z,w*.3))instance('le',x,y,z,w,h,d,c,yaw,'le',q)
 }
 export function tree(x,z,h=rand(7,14),col=pick(landColors),shape=0,hero=false){
- if(isSolid(x,z,.72)||!within(x,z)||within(x,z,lake))return
+ if(x>535&&x<562&&z< -204&&z> -221)return
+ if(inView(x,z)||isSolid(x,z,.72)||!within(x,z)||inWater(x,z))return
  let a=Math.floor(x/4)*3000+Math.floor(z/4)
  if(quota.has(a))return
  quota.add(a);trees.push([x,z,h,col])
  const r=h*rand(.013,.019),width=h*(shape?.38:.66)*rand(.85,1.16)
- const bark=pick([0x574236,0x66564a,0x584943,0x453b32,0x604636])
- instance('wood',x,h*.324,z,r,h*.65,r,bark,0,'m',3)
- cylinder(x,.57,z,r*1.02,1.14,0xd3d0c2,10,'m',1)
+ // Preserve the original site generator's sequence. Tree shape and LOD have
+ // an independent stream and cannot move later entrances, paths or trees.
+ const count=hero?7:3
+ const consumed=2+count*(5+Number(!shape)+(hero?2:0))+(hero?count:2)
+ for(let i=0;i<consumed;i++)rand()
  diskBlock(x,z,r)
  tintGround(x,z,width*.86,.62,.81)
  tintGround(x,z,1.07,.75,.85)
- const count=hero?7:3
- for(let j=0;j<count;j++){
-  let a=j*2.4+x,d=width*rand(.16,.34),X=x+cos(a)*d,Z=z+sin(a)*d,Y=h*rand(.46,.72)
-  if(shape)Y=h*(.41+j*.42/count)
-  if(hero||j<2)rod(x,h*rand(.24,.44),z,X,Y,Z,r*.46,bark,1,'wood')
-  let w=width*rand(.48,.78)
-  leaf(X,Y,Z,w,w*(shape?1.3:rand(.64,1.07)),w,color(col).multiplyScalar(rand(.74,1.2)),hero?3:1)
-  if(hero){
-   let p=a+.43,k=width*.17
-   rod(X,Y-.54,Z,X+k*cos(p),Y+k*.45,Z+k*sin(p),r*.23,bark,1,'wood')
-   leaf(X+k*cos(p),Y+k*.58,Z+k*sin(p),w*.68,w*.53,w*.71,color(col).multiplyScalar(rand(.91,1.32)),1)
-  }
- }
- leaf(x,h*(shape?.69:.71),z,width,(shape?.91:.66)*h,width,color(col).multiplyScalar(1.14),0)
+ plant(x,z,h,col,shape,hero,width)
 }
 export function flowerbed(x,z,w,d,flower=true){
  let nx=Math.max(1,Math.round(w/1.2)),nz=Math.max(1,Math.round(d/1.2))
@@ -93,19 +104,21 @@ export function flowerbed(x,z,w,d,flower=true){
   leaf(X,.67,Z,2.14,1.23,2.16,pick([0x4c8029,0x508032,0x698625]),3)
   if(flower)for(let n=0;n<12;n++){
    let a=rand(0,tau),r=rand(.05,.71)
-   ball(X+cos(a)*r,rand(.96,1.08),Z+sin(a)*r,.126,.092,.115,pick([0xe54334,0xf5ab47,0xffe79b,0xffdfd3,0xb02245]),2)
+   blossom(X+cos(a)*r,rand(1.046,1.165),Z+sin(a)*r,pick([0xe54334,0xf5ab47,0xffe79b,0xffdfd3,0xb02245]),a)
   }
  }
 }
 function wild(x,z){
- if(!lawn(x,z)||isSolid(x,z,2)||!within(x,z)||within(x,z,lake))return false
+ if(!lawn(x,z)||isSolid(x,z,2)||!within(x,z)||inWater(x,z))return false
  if(x<-541&&((z< -91)||(z>159&&z<605)))return false
  if(x>-84&&x<80&&z<77&&z>-462)return false
  if(x>390&&x<614&&z>15&&z<165)return false
  if(x>317&&x<588&&z>220&&z<509)return false
- if(x<-288&&x>-386&&z>190&&z<275)return false
+ if(x<-284&&x>-363&&z>197&&z<274)return false
+ if(Math.hypot(x+428,z-250)<42)return false
  if(Math.abs(x+6)<64&&z<250&&z>80)return false
  if(x<-73&&z>89&&z<168&&x>-294)return false
+ if(Math.abs(x-174.5)<15&&z>136&&z<223)return false
  if(x>103&&x<225&&z>231&&z<347)return false
  return true
 }

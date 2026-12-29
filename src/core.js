@@ -1,3 +1,6 @@
+import {nightUniforms,nightGLSL} from './beacons.js'
+import {masonry} from './mineral.js'
+import {optics,specularGLSL,glassLight,panelMaterial} from './optics.js'
 import * as T from '../vendor/build/three.module.min.js'
 import plan from './plan.json'
 export {T,plan}
@@ -28,7 +31,7 @@ const noiseData=new Uint8Array(256*256)
 for(let i=0;i<noiseData.length;i++)noiseData[i]=rand(0,256)
 export const noise=new T.DataTexture(noiseData,256,256,T.RedFormat)
 noise.wrapS=noise.wrapT=T.RepeatWrapping;noise.minFilter=T.LinearMipMapLinearFilter;noise.magFilter=T.LinearFilter;noise.generateMipmaps=true;noise.needsUpdate=true
-export const globals={clock,lit,skyCol,skyHaze,lightDir,sunCol,texNoise:{value:noise}}
+export const globals={...nightUniforms,...optics,clock,lit,skyCol,skyHaze,lightDir,sunCol,texNoise:{value:noise}}
 export const commonGLSL=`
 uniform float clock,lit;
 uniform vec3 skyCol,skyHaze,lightDir,sunCol;
@@ -50,37 +53,39 @@ export function paint(mat,base='',end='',params={}){
     wp=instanceMatrix*wp;
     #endif
     vPosW=(modelMatrix*wp).xyz;`)
-  s.fragmentShader='varying vec3 vPosW;\n'+commonGLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+base).replace('#include <opaque_fragment>',end+'\n#include <opaque_fragment>')
+  s.fragmentShader='varying vec3 vPosW;\n'+commonGLSL+specularGLSL+nightGLSL+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+base).replace('#include <opaque_fragment>',end+'\n if(lit>.09)outgoingLight+=pointLighting(vPosW,inverseTransformDirection(normal,viewMatrix),normalize(vPosW-cameraPosition),diffuseColor.rgb);\n#include <opaque_fragment>')
  }
  return mat
 }
-const matte=paint(new T.MeshLambertMaterial(),`
-  vec2 f=vec2(vPosW.x+vPosW.z,vPosW.y+.01*(vPosW.x-vPosW.z));
-  float d=snoise(f*25.)*.12+snoise(f*1.25)*.035+snoise(f*.17)*.06;
-  diffuseColor.rgb *= (.88+d)*mix(.69,1.,smoothstep(0.,2.8,vPosW.y));`)
-const glass=paint(new T.MeshLambertMaterial(),'',`
- vec3 dir=reflect(normalize(vPosW-cameraPosition),inverseTransformDirection(normal,viewMatrix));
- float a=clamp(dir.y*1.9+.45,0.,1.);
- vec3 refl=mix(skyHaze,skyCol,a);
- float nv=hash(floor(vec2((vPosW.x+vPosW.z)*.35,vPosW.y*.255)));
- float d=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
- outgoingLight=outgoingLight*.36+refl*(.06+.22*a+.35*d)*(.64+nv*.44);
- vec2 panorama=dir.xz/(abs(dir.y)+.18);
- float cloud=fbm(panorama*3.1+vec2(clock*.003,15.));
- outgoingLight+=skyHaze*.19*smoothstep(.50,.7,cloud)*smoothstep(.01,.32,dir.y);
- float roof=.045+.12*snoise(dir.xz*59.)+.075*snoise(dir.xz*14.);
- outgoingLight*=mix(.52,1.,smoothstep(roof-.05,roof,dir.y));
- outgoingLight+=vec3(1.,.58,.27)*lit*(.04+smoothstep(.64,.66,nv)*.53);`)
-const lamp=paint(new T.MeshLambertMaterial(),'','outgoingLight+=vec3(1.45,.83,.37)*lit;')
+const matte=masonry(paint,'mixed')
+const glass=panelMaterial(paint(new T.MeshLambertMaterial(),'',glassLight(false)))
+const lamp=paint(new T.MeshLambertMaterial(),'','outgoingLight+=vec3(3.86,2.17,.91)*lit;')
 const geos={b:new T.BoxGeometry(),c:new T.CylinderGeometry(1,1,1,10),r:new T.CylinderGeometry(1,1,1,64),ball:new T.IcosahedronGeometry(1,1),tor:new T.TorusGeometry(1,.045,5,24)}
-const mats={m:matte,g:glass,l:lamp}
+// The windows of a shuttle or an open shelter do not have rooms behind them.
+const windscreen=paint(new T.MeshLambertMaterial(),'',`
+ vec3 N=inverseTransformDirection(normal,viewMatrix);
+ vec3 eye=normalize(vPosW-cameraPosition);
+ float angle=1.-clamp(abs(dot(eye,N)),0.,1.);
+ vec3 R=reflect(eye,N);
+ vec3 here=campusLight(R,vPosW,.73);
+ outgoingLight=outgoingLight*.36+here*vec3(.76,.9,.94)*(.305+.57*pow(angle,4.));
+ outgoingLight+=sunCol*pow(max(0.,dot(R,lightDir)),434.)*.61*(1.-lit);
+`)
+const mats={m:matte,g:glass,l:lamp,screen:windscreen}
 const tmp=new T.Object3D(),batch=new Map(),tint=color(0xffffff),axis=vec(0,1,0)
 const roots=new T.Group()
+let perimeter=false
+export function outsideCampus(draw){
+ perimeter=true
+ try{draw()}finally{perimeter=false}
+}
+const fringe=[]
+export const island=[]
 scene.add(roots)
 export const terrain=[],details=[]
 export function instance(k,x,y,z,w,h,d,c,rot=0,mat='m',quality=0){
- let key=k+mat+'_'+quality+'_'+Math.floor((x+70)/150)+'_'+Math.floor((z+70)/150)
- if(!batch.has(key))batch.set(key,{g:geos[k],m:mats[mat],quality,arr:[]})
+ let key=(perimeter?'outside|':'')+k+mat+'_'+quality+(perimeter&&quality===0?'':'_'+Math.floor((x+70)/150)+'_'+Math.floor((z+70)/150))
+ if(!batch.has(key))batch.set(key,{g:geos[k],m:mats[mat],quality,perimeter,arr:[]})
  const e=batch.get(key)
  tmp.position.set(x,y,z);tmp.scale.set(w,h,d)
  if(typeof rot==='number')tmp.rotation.set(0,rot,0)
@@ -101,28 +106,46 @@ export function rod(x,y,z,X,Y,Z,r,c,q=0,kind='c',mat='m'){
 }
 export function finish(){
  let matrix=new T.Matrix4()
- for(let {g,m,quality,arr} of batch.values()){
+ for(let {g,m,quality,perimeter,arr} of batch.values()){
   const im=new T.InstancedMesh(g,m,arr.length/19)
   for(let i=0;i<im.count;i++){im.setMatrixAt(i,matrix.fromArray(arr,i*19));im.setColorAt(i,tint.fromArray(arr,i*19+16))}
   im.castShadow=quality!==2&&quality!==4&&quality!==5
   im.receiveShadow=quality!==4&&quality!==5
   im.computeBoundingSphere()
-  if(quality!==0)details.push([im,quality])
+  if(quality!==0)details.push([im,quality,kinds(g)])
+  if(perimeter)fringe.push(im)
   roots.add(im)
  }
  batch.clear()
 }
-export function cull(){
+function kinds(g){return g===geos.b||g===geos.window||g===geos.r}
+let bird=false
+export function islandView(enabled){
+ bird=enabled
+ for(const o of fringe)o.visible=!bird
+ for(const o of terrain)o.visible=!bird
+ for(const o of island)o.visible=bird
+}
+export function cull(mapScale){
+ if(bird){
+  for(const [a] of signs)a.visible=false
+  for(const [o,q,structural] of details)o.visible=(structural&&(q===3||q===4))||mapScale>1.05&&q===3||mapScale>1.8&&q===1
+  for(const o of fringe)o.visible=false
+  return
+ }
+ for(let [a,r] of signs)a.visible=a.position.distanceToSquared(camera.position)<r*r
  for(let [o,q] of details){
   const d=camera.position.distanceTo(o.boundingSphere.center)-o.boundingSphere.radius
   o.visible=d<([0,185,90,350,550,150][q])*(mobile?.75:1)
  }
 }
-const labels=new Map()
-export function label({text,x,y,z,w,h,ry=0,bg='',ink='#fff5de',font='bold 125px "Microsoft YaHei", sans-serif',extra='',stroke='',unlit=false,draw}){
+const labels=new Map(),signs=[]
+export function label({text,x,y,z,w,h,ry=0,bg='',ink='#fff5de',font='bold 125px "Microsoft YaHei", sans-serif',extra='',stroke='',unlit=false,draw,range=0}){
  const key=[text,bg,ink,font,extra,w,h,unlit].join('|')
  if(!labels.has(key)){
-  const c=surface(clamp(Math.round(192*w/h),128,2048),192),W=c.canvas.width
+  const s=h<1?0.5:h<2?.75:1
+  const c=surface(Math.round(clamp(Math.round(192*w/h),128,2048)*s),Math.round(192*s)),W=c.canvas.width/s
+  c.scale(s,s)
   if(bg){c.fillStyle=bg;c.fillRect(0,0,W,192)}
   c.font=font;c.textAlign='center';c.textBaseline='middle'
   if(stroke){c.strokeStyle=stroke;c.lineWidth=6;c.strokeText(text,W/2,99,W*.95)}
@@ -132,13 +155,14 @@ export function label({text,x,y,z,w,h,ry=0,bg='',ink='#fff5de',font='bold 125px 
   const opts={map:texture(c),transparent:true,side:T.FrontSide,alphaTest:.05,polygonOffset:true,polygonOffsetFactor:-1}
   labels.set(key,unlit?new T.MeshBasicMaterial(opts):new T.MeshLambertMaterial(opts))
  }
- let a=new T.Mesh(new T.PlaneGeometry(w,h),labels.get(key));a.position.set(x,y,z);a.rotation.y=ry;a.receiveShadow=true;scene.add(a);return a
+ let a=new T.Mesh(new T.PlaneGeometry(w,h),labels.get(key));signs.push([a,range||clamp(w*25,85,540)]);a.position.set(x,y,z);a.rotation.y=ry;a.receiveShadow=true;scene.add(a);return a
 }
 const obstacles=new Map(),grid=24
 function index(x,z){return Math.floor(x/grid)*4096+Math.floor(z/grid)}
 export const solids=[]
-export function block(x,z,w,d,r=0){
- const ob={x,z,w:w/2,d:d/2,r}
+export function block(x,z,w,d,r=0,angle=0){
+ const ob={x,z,w:w/2,d:d/2,r,angle,c:cos(angle),s:sin(angle)}
+ if(angle)[w,d]=[Math.abs(w*ob.c)+Math.abs(d*ob.s),Math.abs(w*ob.s)+Math.abs(d*ob.c)]
  solids.push(ob)
  for(let a=Math.floor((x-w/2-2)/grid);a<=Math.floor((x+w/2+2)/grid);a++)
  for(let b=Math.floor((z-d/2-2)/grid);b<=Math.floor((z+d/2+2)/grid);b++){
@@ -150,7 +174,8 @@ export function block(x,z,w,d,r=0){
 export const diskBlock=(x,z,r)=>block(x,z,r*2,r*2,r)
 export function isSolid(x,z,s=.4){
  for(let o of obstacles.get(index(x,z))||[]){
-  if(o.r?(x-o.x)**2+(z-o.z)**2<(o.r+s)**2:Math.abs(x-o.x)<o.w+s&&Math.abs(z-o.z)<o.d+s)return true
+  const u=x-o.x,v=z-o.z
+  if(o.r?u*u+v*v<(o.r+s)**2:Math.abs(u*o.c-v*o.s)<o.w+s&&Math.abs(u*o.s+v*o.c)<o.d+s)return true
  }
  return false
 }

@@ -39,7 +39,7 @@ function quad(){
  for(let s of [-1,1]){
   for(let j=0;j<5;j++){
    const x=s*35,z=-215+j*27
-   box(x,.019,z,34.4,.044,23.46,0x88aa43)
+   // Keep the textured grass and baked tree shade visible inside the curb.
    for(let k of [-1,1]){
     box(x+k*17.27,.057,z,.19,.112,23.9,0xbab7ab)
     box(x,.052,z+k*11.77,34.7,.108,.18,0xbab7ab)

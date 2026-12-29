@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>西电南校区 · 场景图册与建模资料</title>
+<style>
+:root{font-family:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#183638;background:#f5f6f1;--pine:#153e40;--amber:#fdd88b;--sea:#276358;--ink:#243839}
+*{box-sizing:border-box}body{margin:0}a,button,input{font:inherit;color:inherit}a{text-underline-offset:4px;text-decoration-color:#53878080}
+a:hover{color:#926034}button{border:0;padding:0;background:none;cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #db9e44;outline-offset:3px}[hidden]{display:none!important}
+header,main,footer{max-width:1440px;margin:auto;padding:0 clamp(15px,4.2vw,68px)}
+header{margin-top:clamp(15px,3vw,42px)}.banner{position:relative;border-radius:22px;overflow:hidden;background:var(--pine);color:#fffef7;isolation:isolate;display:flex;align-items:center}
+.banner>img{position:absolute;inset:0 0 0 auto;width:68%;height:100%;object-fit:cover;z-index:-2}.banner:after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,#123638 29%,#153e40de 40%,#173e4121 79%);z-index:-1}
+.banner section{padding:clamp(24px,3.9vw,59px);max-width:685px}
+h1,h2,h3,p{margin:0}h1{margin:7px 0 10px;line-height:1.22;font-size:clamp(28px,3.25vw,51px);letter-spacing:.065em}
+.banner small{letter-spacing:.15em;font-size:13px;font-weight:600;color:var(--amber)}.banner p{font-size:15px;max-width:33em;line-height:1.8;color:#f4f8f3e6}
+.banner nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.banner nav a,.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:9px;padding:11px 16px;font-size:14px;font-weight:650;background:#ffffff24;color:#fffdf7}
+.banner nav a:first-child,.go{color:#153e40;background:#ffda8c}.banner nav a:hover,.go:hover{background:#fff;color:var(--pine)}
+.quick{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:18px 0 0;font-size:13px;color:#315e56}
+nav#tabs{display:flex;align-items:center;gap:9px;position:sticky;top:0;padding:26px 0 16px;z-index:2;background:#f5f6f1f6;backdrop-filter:blur(9px);flex-wrap:wrap}
+nav#tabs button,#tags button{font-size:14px;letter-spacing:.03em;padding:10px 16px;border-radius:30px;color:#375b57;background:#e3eae3}
+nav#tabs button[aria-pressed=true],#tags button[aria-pressed=true]{background:#163f42;color:white}
+nav#tabs button:hover,#tags button:hover{box-shadow:inset 0 0 0 1px #79a09c}
+#q{background:#fffffd;border:1px solid #d2ddd4;border-radius:12px;margin-left:auto;padding:10px 15px;outline-offset:0;font-size:14px;min-width:16rem;color:#183638}
+#desc{color:#5c706c;font-size:14px;line-height:1.76;margin:2px 0 20px}
+#tags{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 17px}
+#tags button{font-size:13px;padding:8px 15px;border-radius:9px}
+#tiles.focused{align-items:start}#tiles.focused article:first-child{grid-row:span 2}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,338px),1fr));align-items:stretch;gap:22px}
+article{min-width:0;border-radius:17px;border:1px solid #dde5de;overflow:hidden;background:#fffffb;display:flex;flex-direction:column;box-shadow:0 2px 4px #18363804}
+article figure{position:relative;margin:0;aspect-ratio:16/9;background:#e1e6dc;overflow:hidden}
+figure img{width:100%;height:100%;object-fit:cover;display:block}
+figure a{display:block;width:100%;height:100%}figure a:focus-visible{outline-offset:-3px}
+figure button{position:absolute;top:12px;right:12px;padding:7px 11px;border-radius:9px;color:#fff;background:#0e313bd9;font-size:13px}
+figure button:hover{background:var(--pine)}figure b{position:absolute;top:12px;left:12px;background:#ffdea1;color:#623717;font-size:11px;letter-spacing:.08em;padding:6px 9px;border-radius:7px;pointer-events:none}
+article section{display:flex;flex-direction:column;flex:1;padding:21px}
+article small{font-size:12px;color:#965636;line-height:1.6;display:block;letter-spacing:.035em}
+h3{font-size:19px;line-height:1.55;margin:5px 0;letter-spacing:.01em}
+article p{color:#526768;font-size:14px;line-height:1.8;margin:2px 0 16px}
+article nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:15px;border-top:1px solid #e5e9e2;font-size:13px;color:var(--sea)}
+article nav a{text-decoration:none}article nav a:hover{text-decoration:underline}
+article nav a:first-child{font-weight:650}.go{padding:9px 13px;background:#e3f0e9;font-size:13px}.go:hover{color:#fff;background:var(--pine)}
+article.min section{padding:14px 18px 16px}article.min h3{font-size:18px;margin:0 0 13px}article.min nav{padding-top:12px}article.min small:empty{display:none}
+#empty{padding:28px 0;color:#6f7b74}
+#vr,#sources{margin:36px 0 10px;scroll-margin-top:125px}h2{font-size:23px;margin-bottom:14px}
+#sources,footer{line-height:1.83;color:#425e5c;font-size:14px}#sources ul{padding-left:1.27em;margin:12px 0}#sources li{margin-bottom:9px}
+footer{padding-top:14px;padding-bottom:48px;font-size:12px;color:#60736d}
+@media(max-width:940px){#q{margin:4px 0 0;min-width:0;width:100%}.banner:after{background:linear-gradient(90deg,#123638 19%,#123638d7 56%,#12363833)}.banner p{max-width:28em}nav#tabs{padding:17px 0 11px;gap:7px}}
+@media(max-width:600px){.banner{border-radius:16px;align-items:flex-end}.banner section{padding:106px 17px 19px}.banner>img{width:100%;height:85%;object-position:center 67%}.banner:after{background:linear-gradient(0deg,#103438 22%,#103438da 56%,#1034380d)}.banner p{font-size:13px}.banner nav{gap:6px;margin-top:17px}.banner nav a{padding:10px 11px;font-size:12px}.quick{gap:13px;font-size:12px}nav#tabs button{padding:9px 11px;font-size:12px}#tiles{gap:15px}article section{padding:17px}#desc{font-size:13px}#vr,#sources{scroll-margin-top:180px}}
+/*PANOSTYLE*/
+</style></head>
+<body>
+<header>
+ <div class="banner">
+  <img src="views/0.webp" alt="">
+  <section><small>西安电子科技大学　·　长安校区</small><h1>南校区场景图册</h1>
+   <p>按 2026 年公开资料更新。这里的画面来自三维漫游，建筑体量、绿化和道路为近似重建。点击画面可以直接到达对应地点。</p>
+   <nav><a id="walklink" href="index.html">进入第一人称 ↗</a><a href="index.html?map=3d">三维总图</a><a href="index.html?spot=30&amp;tour=1">看新地标</a></nav>
+  </section>
+ </div>
+ <div class="quick"><a id="airlink" href="reality.html#0">实景航拍 ↗</a><a href="#vr">校方全景 ↓</a><a href="#sources">资料与许可 ↓</a></div>
+</header>
+<main>
+ <nav id="tabs" aria-label="图册内容"></nav>
+ <div id="tags" hidden></div>
+ <p id="desc" role="status"></p>
+ <section id="tiles"></section><p id="empty" hidden>没有匹配项。可以尝试楼名、楼号或区域名。</p>
+ <section id="vr"><h2>校方收录的全景</h2><!--PANOS--></section>
+ <section id="sources"><h2>资料与许可</h2><ul>
+  <li>西电<a href="https://jjc.xidian.edu.cn/xwdt1.htm" target="_blank" rel="noopener noreferrer">基本建设处项目进度</a>用于核对层数、楼栋组合与工程节点。<a href="https://news.xidian.edu.cn/info/2106/306986.htm" target="_blank" rel="noopener noreferrer">暑期建设报道</a>和<a href="https://news.xidian.edu.cn/info/2106/310636.htm" target="_blank" rel="noopener noreferrer">秋季开学检查</a>补充近期变化。早期地图用于辨认地名和道路，不代表当前校园全貌。</li>
+  <li>建筑间距、材质、厂房轮廓、花木、标识、灯光和路口均有简化。宿舍 18–22 号按组团定位。实景模型、照片和校方全景的拍摄时间不一，部分新建筑在实景中可能尚未完工。路线仅在场景中有效。</li>
+  <li>实景航拍使用 <a href="https://github.com/yuhaowang774/xdu-south-campus-3dgs" target="_blank" rel="noopener noreferrer">yuhaowang774 的南校区 3DGS 模型</a>。模型含 7,958,807 个高斯点，采用 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>，仅供非商业使用。<a href="https://github.com/yuhaowang774/xdu-south-campus-3dgs/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">原始 SOG</a> 由作者发布，浏览器按本地版本内嵌载入或提示手选文件。学校全景及原始照片保留在来源网站。</li>
+  <li>校园路网 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>。地图和场景使用 <a href="src/plan.json">本地坐标数据</a>与手工调整的建筑轮廓，原始地图数据与派生数据库遵循 ODbL 1.0。<a href="research/references.json">参考资料目录</a> 可离线查看。</li>
+  <li>步行与三维总图使用 Three.js，实景显示使用 SuperSplat Viewer。项目不含校方授权声明，校园名称与标志仅用于辨识地标。</li>
+ </ul></section>
+</main>
+<footer>西电南校区 · 2026 资料版　　非官方室外漫游　　© OpenStreetMap contributors</footer>
+<script>
+const localPhotos=false;
+const photos=/*ITEMS*/,points=/*POINTS*/
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search)
+const spot=params.has('spot')?Number(params.get('spot')):-1
+const here=points[spot],view=params.has('view')?Number(params.get('view')):here?.air
+if(Number.isInteger(view)&&view>=0&&view<36)$('#airlink').href='reality.html#'+view
+if(here)$('#walklink').href='index.html?spot='+spot
+const recent=points.filter(p=>p.station).sort((a,b)=>a.station-b.station)
+const tabs=[['new','近年新增',recent.length],['walk','全校站位',points.length],['refs','资料来源',photos.length]]
+if(here)tabs.unshift(['here','当前地点',1])
+let chosen=here?'here':tabs.some(([id])=>id===params.get('tab'))?params.get('tab'):'new',tag='全部'
+function el(name,parent,text,klass){
+ const node=document.createElement(name)
+ if(text!==undefined)node.textContent=text
+ if(klass)node.className=klass
+ if(parent)parent.append(node)
+ return node
+}
+function link(parent,text,href,cls){
+ const a=el('a',parent,text,cls);a.href=href
+ if(/^https:/.test(href)){a.target='_blank';a.rel='noopener noreferrer'}
+ return a
+}
+for(const [k,n,l] of tabs){
+ const b=el('button',$('#tabs'),n+(l>1?' '+l:''));b.dataset.tab=k
+ b.onclick=()=>{chosen=k;tag='全部';search.value='';refresh();scrollTo(0,0)}
+}
+const search=el('input',$('#tabs'))
+search.type='search';search.id='q';search.placeholder='搜索楼名、楼号或建模资料'
+search.setAttribute('aria-label',search.placeholder)
+search.oninput=refresh
+for(const t of ['全部',...new Set(photos.map(p=>p.group))]){
+ const b=el('button',$('#tags'),t);b.onclick=()=>{tag=t;refresh()}
+}
+function render(p,item,mode){
+ const info=item??photos.find(o=>o.spot===p.id&&o.station)
+ const article=el('article',$('#tiles'))
+ const path='index.html?spot='+p.id+(p.station?'&tour=1':'')
+ let seq=p.station?String(p.station).padStart(2,'0'):''
+ if(mode!=='refs'){
+  const fig=el('figure',article),jump=link(fig,'',path)
+  const img=el('img',jump)
+  img.src='views/'+p.id+'.webp';img.alt=p.name+' · 地面视角';img.loading='lazy'
+  if(p.station){
+   el('b',fig,'第 '+seq+' 站')
+   const b=el('button',fig,'看全貌')
+   let high=false
+   b.onclick=()=>{
+    high=!high;img.src='views/'+p.id+(high?'-above':'')+'.webp'
+    img.alt=p.name+(high?' · 高处视角':' · 地面视角')
+    jump.href=path+(high?'&view=above':'')
+    b.textContent=high?'回地面':'看全貌'
+   }
+  }
+ }
+ const sec=el('section',article)
+ if(info&&mode!=='walk')el('small',sec,info.size+(item?'　'+info.group:''))
+ else article.classList.add('min')
+ el('h3',sec,item?item.name:p.name)
+ if(info&&mode!=='walk')el('p',sec,info.note)
+ const nav=el('nav',sec)
+ if(!item){
+  link(nav,'到这里 ↗',path,'go')
+  if(p.station)link(nav,'空中视角',path+'&view=above')
+  if(mode!=='here')link(nav,'附近资料','建模资料.html?spot='+p.id+'&view='+p.air)
+  if(info?.source)link(nav,'校方来源 ↗',info.source)
+ }else{
+  link(nav,'来源网页 ↗',info.source)
+  if(info.url!==info.source)link(nav,'原图 ↗',info.url)
+  link(nav,'漫游附近',path)
+ }
+}
+function refresh(){
+ for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',String(b.dataset.tab===chosen))
+ for(const b of document.querySelectorAll('#tags button'))b.setAttribute('aria-pressed',String(b.textContent===tag))
+ $('#tiles').classList.toggle('focused',chosen==='here');$('#tags').hidden=chosen!=='refs';$('#tiles').replaceChildren()
+ const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ ·号#]/g,'')
+ const q=norm(search.value)
+ const matches=(...args)=>norm(args.join(' ')).includes(q)
+ const sites=chosen==='walk'?points:chosen==='new'?recent:chosen==='here'?[here]:[]
+ for(const p of sites)if(matches(p.name,p.short,photos.find(o=>o.spot===p.id&&o.station)?.area))render(p,null,chosen)
+ for(const o of photos){
+  if(chosen==='here'&&o.spot===spot&&!o.station||chosen==='refs'&&(tag==='全部'||o.group===tag)){
+   if(matches(o.name,o.group,o.size,o.note))render(points[o.spot]||points[0],o,'refs')
+  }
+ }
+ $('#empty').hidden=!!$('#tiles').children.length
+ $('#desc').textContent=q?'当前栏目匹配 '+$('#tiles').children.length+' 项。':({
+ new:'地标按导览顺序排列。点击「看全貌」切换预览，再点画面进入对应视角。工程节点以校方记录为准。',
+ walk:'所有预览均由本地三维场景渲染。点击「到这里」进入该处，按 M 可切换地点或规划步行路线。',
+ refs:'下列链接指向公开项目记录、照片、全景及地图。资料页保留来源说明，联网打开原网页后可核对原貌。',
+ here:'当前站位及对应参考资料。没有单独资料的站位可从实景航拍查看附近区域。'
+ })[chosen]
+}
+refresh()
+</script>
+</body></html>

@@ -1,3 +1,4 @@
+import {luminaire} from './beacons.js'
 // Exterior proportions are visual estimates from the university's panoramas and the aerial model.
 // Shared local axes keep the curved entrance, ground height and player collider in agreement.
 import {T,PI,tau,cos,sin,clamp,vec,box,rod,cylinder,diskBlock,block,label,addMesh} from './core.js'
@@ -144,6 +145,13 @@ function atrium(){
   if(j<24)for(let d of [18.5,21.36,24.03])rod(...at(d,5,a),...at(d,5,b),d>23?.235:.095,d>23?light:steel,0,'b')
   if(j%3===0)rod(...at(18.75,6.33,a),...at(24.02,5.06,a),.052,steel)
  }
+ for(let k=-4;k<=4;k++){
+  let a=.62+k*.174
+  const X=cx+20.07*cos(a),Z=cz+20.07*sin(a)
+  cylinder(X,4.67,Z,.185,.056,0xfff1da,12,'l',1)
+  if(k%2===0)luminaire(X,4.31,Z,10.4)
+  if(k%2===1)luminaire(X,5.34,Z,-10.6)
+ }
  pbox(0,2.73,16.76,17.7,3.62,1.25,0x1b3d46,'g')
  for(let i=-7;i<=7;i++){
   pbox(i*1.22,2.67,17.46,.107,3.38,.18,steel)
@@ -246,14 +254,5 @@ export function museum(){
   let x=440+i*10.85
   glass(x,14.16,438,1.84,.53,36,0x95a8ab)
   for(let a of [-1,1])box(x+a*.83,14.42,438,.23,.26,36,light)
- }
- // The adjacent training hall has a light roof and vertical fins.
- mass(477,496,102,59,21.43,0xddd3c1)
- box(477,21.62,496,103,.45,60,0xf4f0e8)
- for(let a of [-1,1]){
-  glass(477,12.9,496+a*29.59,101,16.1,.29)
-  glass(477+a*51.09,12.9,496,.29,16.1,58.5)
-  for(let j=0;j<41;j++)box(427+j*2.5,13.13,496+a*29.95,1.4,16.67,1.03,0xb79779)
-  for(let j=0;j<24;j++)box(477+a*51.44,13.13,467.25+j*2.5,1.17,16.67,1.26,0xb79779)
  }
 }

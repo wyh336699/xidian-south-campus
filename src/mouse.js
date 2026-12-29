@@ -78,5 +78,5 @@ export function mouseLook({canvas,look,paused,clearInput,hint,toast}){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
  window.addEventListener('resize',()=>{point=null;edge=0})
  setMode('hover')
- return {stop,update(dt){if(mode==='fallback'&&edge&&!paused())look(825*edge*dt,0)}}
+ return {stop,get free(){return mode==='hover'},resume(){if(mode==='off'){point=null;setMode('hover')}},update(dt){if(mode==='fallback'&&edge&&!paused())look(825*edge*dt,0)}}
 }
